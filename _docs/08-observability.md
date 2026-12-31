@@ -109,7 +109,7 @@ struggling, the unhealthy edges are visible in the topology. For a system whose
 defining behavior is products talking to each other, a live map of exactly that is the
 single most legible view available.
 
-![A reference data-mesh architecture: products, planes, and the observability that spans them]({{ '/assets/diagrams/17-reference-data-mesh-architecture.svg' | relative_url }})
+![The reference architecture deployed on minikube: the data products and each platform capability in its own namespace]({{ '/assets/diagrams/17-reference-data-mesh-architecture.svg' | relative_url }})
 
 ## What it all adds up to
 

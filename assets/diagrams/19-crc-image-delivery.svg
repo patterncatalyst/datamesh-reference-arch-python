@@ -1,47 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 630" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
-<rect x="40" y="260" width="960" height="320" rx="12" fill="#fafafa" stroke="#ddd"/>
-<text x="52" y="280" font-size="12" font-weight="700" fill="#888">OpenShift Local (CRC) — Project: datamesh</text>
-<rect x="40" y="30" width="260" height="64" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="170.0" y="52.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">docker.io</text>
-<text x="170.0" y="69.5" font-size="11.5" fill="#555555" text-anchor="middle">library/postgres:18.6-alpine</text>
-<text x="170.0" y="84.5" font-size="11.5" fill="#555555" text-anchor="middle">apache/kafka:4.3.1</text>
-<rect x="740" y="30" width="260" height="64" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="870.0" y="60.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">quay.io</text>
-<text x="870.0" y="77.0" font-size="11.5" fill="#555555" text-anchor="middle">apicurio/apicurio-registry:3.2.4</text>
-<rect x="390" y="150" width="260" height="70" rx="9" fill="#111111" stroke="#111111" stroke-width="2"/>
-<text x="520.0" y="175.5" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Host workstation</text>
-<text x="520.0" y="192.5" font-size="11.5" fill="#dddddd" text-anchor="middle">podman build / pull / tag / push</text>
-<text x="520.0" y="207.5" font-size="11.5" fill="#dddddd" text-anchor="middle">services/&lt;svc&gt;/Containerfile</text>
-<rect x="390" y="300" width="260" height="56" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="520.0" y="326.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">default-route-openshift-image-registry</text>
-<text x="520.0" y="343.0" font-size="11.5" fill="#555555" text-anchor="middle">apps-crc.testing</text>
-<rect x="390" y="385" width="260" height="56" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="520.0" y="411.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">image-registry...svc:5000</text>
-<text x="520.0" y="428.0" font-size="11.5" fill="#555555" text-anchor="middle">/datamesh/&lt;name&gt;:tag</text>
-<rect x="90" y="480" width="260" height="64" rx="9" fill="#eef4fb" stroke="#2f6db5" stroke-width="2"/>
-<text x="220.0" y="510.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">7 app pods</text>
-<text x="220.0" y="527.0" font-size="11.5" fill="#555555" text-anchor="middle">pull from registry svc</text>
-<rect x="390" y="480" width="260" height="64" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
-<text x="520.0" y="510.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">postgres-0 / kafka-0</text>
-<text x="520.0" y="527.0" font-size="11.5" fill="#555555" text-anchor="middle">pull mirrored images</text>
-<rect x="690" y="480" width="260" height="64" rx="9" fill="#eef4fb" stroke="#2f6db5" stroke-width="2"/>
-<text x="820.0" y="510.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">apicurio pod</text>
-<text x="820.0" y="527.0" font-size="11.5" fill="#555555" text-anchor="middle">pulls quay.io directly — no mirror</text>
-<path d="M230,94 L440,150" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="341.0" y="116.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">pull (host HAS Docker Hub egress)</text>
-<text x="341.0" y="116.0" font-size="11" fill="#555" text-anchor="middle">pull (host HAS Docker Hub egress)</text>
-<path d="M150,94 L140,260" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<text x="151.0" y="171.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">direct pull from CRC VM: blocked (i/o timeout)</text>
-<text x="151.0" y="171.0" font-size="11" fill="#555" text-anchor="middle">direct pull from CRC VM: blocked (i/o timeout)</text>
-<path d="M870,94 L870,480" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="876.0" y="281.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">direct pull — quay.io reachable from CRC</text>
-<text x="876.0" y="281.0" font-size="11" fill="#555" text-anchor="middle">direct pull — quay.io reachable from CRC</text>
-<path d="M500,220 L500,300" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="506.0" y="254.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">push: 7 app images + mirrored postgres/kafka</text>
-<text x="506.0" y="254.0" font-size="11" fill="#555" text-anchor="middle">push: 7 app images + mirrored postgres/kafka</text>
-<path d="M520,356 L520,385" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M460,441 L220,480" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M520,441 L520,480" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="520" y="614" font-size="11" fill="#888888" text-anchor="middle">Apicurio is quay.io, not mirrored — only postgres/kafka hit the Docker Hub egress snag.</text>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Deployment diagram: how images reach OpenShift Local</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">the host bridges the VM&#x27;s Docker Hub gap; Apicurio comes from quay.io</text>
+<rect x="400" y="215" width="400" height="180" rx="8" fill="#fcfcfc" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="412" y="234" font-size="12.5" font-weight="700" fill="#333333">Developer workstation</text>
+<text x="412" y="249" font-size="10.5" fill="#666666">[Deployment Node: Fedora]</text>
+<rect x="20" y="440" width="1160" height="405" rx="8" fill="#fcfcfc" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="32" y="459" font-size="12.5" font-weight="700" fill="#333333">OpenShift Local</text>
+<text x="32" y="474" font-size="10.5" fill="#666666">[Deployment Node: CRC 2.64, OpenShift 4.22]</text>
+<rect x="400" y="480" width="400" height="190" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="412" y="499" font-size="12.5" font-weight="700" fill="#333333">openshift-image-registry</text>
+<text x="412" y="514" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="40" y="690" width="1120" height="140" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="52" y="709" font-size="12.5" font-weight="700" fill="#333333">datamesh</text>
+<text x="52" y="724" font-size="10.5" fill="#666666">[Deployment Node: Project]</text>
+<rect x="40" y="70" width="280" height="100" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="180.0" y="101.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">docker.io</text>
+<text x="180.0" y="116.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External System]</text>
+<text x="180.0" y="134.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">library/postgres:18.6-alpine,</text>
+<text x="180.0" y="148.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">apache/kafka:4.3.1</text>
+<rect x="880" y="70" width="280" height="100" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="1020.0" y="108.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">quay.io</text>
+<text x="1020.0" y="123.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External System]</text>
+<text x="1020.0" y="141.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">apicurio/apicurio-registry:3.3.3</text>
+<rect x="455" y="270" width="290" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="600.0" y="304.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">podman</text>
+<text x="600.0" y="318.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: podman]</text>
+<text x="600.0" y="336.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Builds the 7 service images; pulls and retags</text>
+<text x="600.0" y="351.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">postgres and kafka</text>
+<rect x="455" y="530" width="290" height="115" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="600.0" y="562.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">image-registry</text>
+<text x="600.0" y="576.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: OpenShift registry]</text>
+<text x="600.0" y="594.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Pushed through</text>
+<text x="600.0" y="608.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">default-route-openshift-image-registry.apps-</text>
+<text x="600.0" y="623.2" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">crc.testing</text>
+<rect x="80" y="730" width="260" height="85" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="210.0" y="770.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">7 app pods</text>
+<text x="210.0" y="784.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Deployments]</text>
+<rect x="470" y="730" width="260" height="85" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="600.0" y="770.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">postgres-0, kafka-0</text>
+<text x="600.0" y="784.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: StatefulSets]</text>
+<rect x="880" y="730" width="260" height="85" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1010.0" y="770.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">apicurio</text>
+<text x="1010.0" y="784.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Deployment]</text>
+<path d="M491.1,270.0 L283.7,170.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="326.7" y="193.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pulls postgres and kafka</text>
+<text x="326.7" y="193.9" font-size="11.0" fill="#111111" text-anchor="middle">Pulls postgres and kafka</text>
+<text x="326.7" y="206.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS]</text>
+<text x="326.7" y="206.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<path d="M600.0,375.0 L600.0,530.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="600.0" y="419.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pushes app images and mirrored infra</text>
+<text x="600.0" y="419.4" font-size="11.0" fill="#111111" text-anchor="middle">Pushes app images and mirrored infra</text>
+<text x="600.0" y="432.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS, default route]</text>
+<text x="600.0" y="432.1" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS, default route]</text>
+<path d="M299.6,730.0 L478.8,645.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="389.2" y="679.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pull</text>
+<text x="389.2" y="679.6" font-size="11.0" fill="#111111" text-anchor="middle">Pull</text>
+<path d="M600.0,730.0 L600.0,645.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="670.0" y="691.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pull mirrored images</text>
+<text x="670.0" y="691.6" font-size="11.0" fill="#111111" text-anchor="middle">Pull mirrored images</text>
+<path d="M1010.7,730.0 L1019.2,170.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1064.9" y="447.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pulls directly</text>
+<text x="1064.9" y="447.9" font-size="11.0" fill="#111111" text-anchor="middle">Pulls directly</text>
+<text x="1064.9" y="460.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS]</text>
+<text x="1064.9" y="460.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<path d="M127.8,440.0 L138.1,170.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="207.9" y="302.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Direct pull times out</text>
+<text x="207.9" y="302.9" font-size="11.0" fill="#111111" text-anchor="middle">Direct pull times out</text>
+<text x="207.9" y="315.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[no Docker Hub egress]</text>
+<text x="207.9" y="315.6" font-size="10.0" fill="#555555" text-anchor="middle">[no Docker Hub egress]</text>
+<rect x="20" y="860" width="706" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="877" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="886" width="26" height="13" rx="3" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
+<text x="64" y="897" font-size="11" fill="#333333">external system</text>
+<rect x="30" y="906" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="917" font-size="11" fill="#333333">container</text>
+<rect x="260" y="886" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<text x="294" y="897" font-size="11" fill="#333333">deployment node boundary</text>
+<path d="M260,913 L284,913" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="294" y="917" font-size="11" fill="#333333">relationship (synchronous)</text>
+<path d="M490,893 L514,893" stroke="#555555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="524" y="897" font-size="11" fill="#333333">blocked path</text>
 </svg>

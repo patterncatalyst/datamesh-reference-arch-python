@@ -1,95 +1,109 @@
-<svg width="100%" viewBox="0 0 920 500" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif" font-size="14">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 L 0 40" fill="none" stroke="#ebe5d6" stroke-width="0.5"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e5e5e"/>
-    </marker>
-    <marker id="arrow-thin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8170"/>
-    </marker>
-  </defs>
-  <style>
-    .blue       { fill: #dbe6f1; stroke: #4a7bb8; stroke-width: 1.5; }
-    .blue-pale  { fill: #e8eff7; stroke: #4a7bb8; stroke-width: 1.2; }
-    .tan        { fill: #ebe1cc; stroke: #a08456; stroke-width: 1.5; }
-    .neutral    { fill: #ebebe5; stroke: #5e5e5e; stroke-width: 1.2; }
-    .label      { fill: #2c2c2c; }
-    .sublabel   { fill: #5e5e5e; font-size: 11px; }
-    .title      { fill: #2c2c2c; font-weight: 600; font-size: 16px; }
-    .mono       { font-family: ui-monospace, SFMono-Regular, Menlo, "Courier New", monospace; font-size: 12px; fill: #2c2c2c; }
-    .mono-sm    { font-family: ui-monospace, SFMono-Regular, Menlo, "Courier New", monospace; font-size: 10px; fill: #5e5e5e; }
-    .arrow      { stroke: #5e5e5e; stroke-width: 1.5; fill: none; }
-    .control-arrow { stroke: #8a8170; stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
-    .plane-divider { stroke: #c4baa8; stroke-width: 1; stroke-dasharray: 6 3; }
-    .plane-label { fill: #8a8170; font-size: 11px; font-style: italic; }
-    .footnote { fill: #5e5e5e; font-size: 11px; font-style: italic; }
-  </style>
-
-  <rect width="920" height="500" fill="#fdfbf7"/>
-  <rect width="920" height="500" fill="url(#grid)"/>
-
-  <text x="460" y="40" text-anchor="middle" class="title">Istio service mesh — control plane and data plane</text>
-
-  <rect x="380" y="70" width="160" height="56" rx="4" class="neutral"/>
-  <text x="460" y="94" text-anchor="middle" class="label">istiod</text>
-  <text x="460" y="112" text-anchor="middle" class="sublabel">xDS config push, certificate issuance</text>
-
-  <line x1="40" y1="160" x2="880" y2="160" class="plane-divider"/>
-  <text x="50" y="155" class="plane-label">control plane</text>
-  <text x="50" y="175" class="plane-label">data plane</text>
-
-  <rect x="40" y="220" width="100" height="64" rx="3" class="tan"/>
-  <text x="90" y="245" text-anchor="middle" class="label">External</text>
-  <text x="90" y="263" text-anchor="middle" class="label">client</text>
-
-  <rect x="170" y="200" width="120" height="120" rx="4" class="blue"/>
-  <text x="230" y="222" text-anchor="middle" class="label">Ingress GW</text>
-  <rect x="185" y="240" width="90" height="60" rx="3" class="blue-pale"/>
-  <text x="230" y="263" text-anchor="middle" class="sublabel">envoy</text>
-  <text x="230" y="280" text-anchor="middle" class="mono-sm">istio-proxy</text>
-
-  <rect x="320" y="200" width="160" height="120" rx="4" class="blue"/>
-  <text x="400" y="222" text-anchor="middle" class="label">App Pod</text>
-  <rect x="335" y="232" width="60" height="80" rx="3" class="blue-pale"/>
-  <text x="365" y="253" text-anchor="middle" class="sublabel">app</text>
-  <text x="365" y="270" text-anchor="middle" class="mono-sm">reviews-v2</text>
-  <rect x="405" y="232" width="60" height="80" rx="3" class="blue-pale"/>
-  <text x="435" y="253" text-anchor="middle" class="sublabel">sidecar</text>
-  <text x="435" y="270" text-anchor="middle" class="sublabel">envoy</text>
-
-  <rect x="510" y="200" width="160" height="120" rx="4" class="blue"/>
-  <text x="590" y="222" text-anchor="middle" class="label">App Pod</text>
-  <rect x="525" y="232" width="60" height="80" rx="3" class="blue-pale"/>
-  <text x="555" y="253" text-anchor="middle" class="sublabel">app</text>
-  <text x="555" y="270" text-anchor="middle" class="mono-sm">details-v1</text>
-  <rect x="595" y="232" width="60" height="80" rx="3" class="blue-pale"/>
-  <text x="625" y="253" text-anchor="middle" class="sublabel">sidecar</text>
-  <text x="625" y="270" text-anchor="middle" class="sublabel">envoy</text>
-
-  <rect x="700" y="200" width="120" height="120" rx="4" class="blue"/>
-  <text x="760" y="222" text-anchor="middle" class="label">Egress GW</text>
-  <rect x="715" y="240" width="90" height="60" rx="3" class="blue-pale"/>
-  <text x="760" y="263" text-anchor="middle" class="sublabel">envoy</text>
-  <text x="760" y="280" text-anchor="middle" class="mono-sm">istio-proxy</text>
-
-  <rect x="848" y="220" width="60" height="64" rx="3" class="tan"/>
-  <text x="878" y="248" text-anchor="middle" class="label">Ext</text>
-  <text x="878" y="264" text-anchor="middle" class="sublabel">svc</text>
-
-  <path d="M 140 252 L 166 252" class="arrow" marker-end="url(#arrow)"/>
-  <path d="M 290 270 L 316 270" class="arrow" marker-end="url(#arrow)"/>
-  <path d="M 480 270 L 506 270" class="arrow" marker-end="url(#arrow)"/>
-  <path d="M 670 270 L 696 270" class="arrow" marker-end="url(#arrow)"/>
-  <path d="M 820 252 L 845 252" class="arrow" marker-end="url(#arrow)"/>
-
-  <path d="M 430 126 Q 350 160 230 196" class="control-arrow" marker-end="url(#arrow-thin)"/>
-  <path d="M 450 126 Q 425 165 432 226" class="control-arrow" marker-end="url(#arrow-thin)"/>
-  <path d="M 470 126 Q 540 165 622 226" class="control-arrow" marker-end="url(#arrow-thin)"/>
-  <path d="M 490 126 Q 600 160 760 196" class="control-arrow" marker-end="url(#arrow-thin)"/>
-
-  <text x="460" y="370" text-anchor="middle" class="sublabel">solid arrows = traffic flow · dashed arrows = xDS config and mTLS certificates pushed by istiod</text>
-
-  <text x="460" y="478" text-anchor="middle" class="footnote">Every workload Pod runs a sidecar envoy. Traffic between Pods is intercepted, mTLS-encrypted, and routed per istiod's config — without app code changes.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Deployment diagram: the service mesh on the datamesh cluster</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">istiod configures a sidecar in every meshed pod; traffic between sidecars is mutual TLS</text>
+<rect x="20" y="215" width="1160" height="560" rx="8" fill="#fcfcfc" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="32" y="234" font-size="12.5" font-weight="700" fill="#333333">minikube profile datamesh</text>
+<text x="32" y="249" font-size="10.5" fill="#666666">[Deployment Node: Kubernetes 1.36, docker driver, containerd]</text>
+<rect x="40" y="270" width="300" height="485" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="52" y="289" font-size="12.5" font-weight="700" fill="#333333">istio-system</text>
+<text x="52" y="304" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="360" y="270" width="800" height="485" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="372" y="289" font-size="12.5" font-weight="700" fill="#333333">datamesh</text>
+<text x="372" y="304" font-size="10.5" fill="#666666">[Deployment Node: Namespace, istio-injection=enabled]</text>
+<rect x="380" y="320" width="340" height="135" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="392" y="339" font-size="12.5" font-weight="700" fill="#333333">order-service-v1 (version=v1)</text>
+<text x="392" y="354" font-size="10.5" fill="#666666">[Deployment Node: Pod]</text>
+<rect x="380" y="475" width="340" height="135" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="392" y="494" font-size="12.5" font-weight="700" fill="#333333">order-service-v2 (version=v2)</text>
+<text x="392" y="509" font-size="10.5" fill="#666666">[Deployment Node: Pod]</text>
+<rect x="800" y="395" width="340" height="135" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="812" y="414" font-size="12.5" font-weight="700" fill="#333333">inventory-service</text>
+<text x="812" y="429" font-size="10.5" fill="#666666">[Deployment Node: Pod]</text>
+<rect x="380" y="630" width="760" height="110" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="392" y="649" font-size="12.5" font-weight="700" fill="#333333">Opted out: sidecar.istio.io/inject false</text>
+<rect x="60" y="99.48" width="230" height="90.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="175.0" cy="92.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="175.0" y="133.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">API client</text>
+<text x="175.0" y="148.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="175.0" y="166.2" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">curl or a browser on the host</text>
+<rect x="60" y="330" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="175.0" y="364.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-ingressgateway</text>
+<text x="175.0" y="378.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy]</text>
+<text x="175.0" y="396.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">NodePort 30088, published on</text>
+<text x="175.0" y="411.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">127.0.0.1:8088</text>
+<rect x="60" y="560" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="175.0" y="594.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istiod</text>
+<text x="175.0" y="608.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Istio control plane]</text>
+<text x="175.0" y="626.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Injects sidecars, issues workload</text>
+<text x="175.0" y="641.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">certificates</text>
+<rect x="395" y="368" width="130" height="72" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="460.0" y="395.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-proxy</text>
+<text x="460.0" y="409.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy</text>
+<text x="460.0" y="423.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">sidecar]</text>
+<rect x="535" y="368" width="170" height="72" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="620.0" y="401.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="620.0" y="416.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<rect x="395" y="523" width="130" height="72" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="460.0" y="550.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-proxy</text>
+<text x="460.0" y="564.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy</text>
+<text x="460.0" y="578.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">sidecar]</text>
+<rect x="535" y="523" width="170" height="72" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="620.0" y="556.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="620.0" y="571.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<rect x="815" y="443" width="130" height="72" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="880.0" y="470.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-proxy</text>
+<text x="880.0" y="484.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy</text>
+<text x="880.0" y="498.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">sidecar]</text>
+<rect x="955" y="443" width="170" height="72" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1040.0" y="476.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">inventory-service</text>
+<text x="1040.0" y="491.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI, gRPC]</text>
+<rect x="400" y="672" width="220" height="55" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="510.0" y="697.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">graphql-gateway</text>
+<text x="510.0" y="711.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Strawberry GraphQL]</text>
+<rect x="640" y="672" width="220" height="55" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="750.0" y="697.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="750.0" y="711.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Python, aiokafka]</text>
+<path d="M880,675 L880,723 A120.0,9 0 0 0 1120,723 L1120,675 A120.0,9 0 0 0 880,675 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M880,675 A120.0,9 0 0 0 1120,675" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1000.0" y="697.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">datamesh-postgres</text>
+<text x="1000.0" y="712.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: PostgreSQL]</text>
+<path d="M175.0,190.0 L175.0,330.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="265.0" y="222.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Sends requests</text>
+<text x="265.0" y="222.9" font-size="11.0" fill="#111111" text-anchor="middle">Sends requests</text>
+<text x="265.0" y="235.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="265.0" y="235.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<path d="M290.0,391.2 L395.0,399.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="342.5" y="377.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Routes by weight</text>
+<text x="342.5" y="377.0" font-size="11.0" fill="#111111" text-anchor="middle">Routes by weight</text>
+<text x="342.5" y="389.8" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="342.5" y="389.8" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<path d="M259.8,435.0 L401.9,523.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M720.0,417.9 L800.0,432.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="760.0" y="400.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Checks stock</text>
+<text x="760.0" y="400.9" font-size="11.0" fill="#111111" text-anchor="middle">Checks stock</text>
+<text x="760.0" y="413.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[gRPC, mTLS]</text>
+<text x="760.0" y="413.6" font-size="10.0" fill="#555555" text-anchor="middle">[gRPC, mTLS]</text>
+<path d="M720.0,510.1 L800.0,494.9" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M290.0,616.4 L360.0,618.8" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="175.0" y="677.5" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Configures sidecars</text>
+<text x="175.0" y="677.5" font-size="11.0" fill="#111111" text-anchor="middle">Configures sidecars</text>
+<text x="175.0" y="690.3" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[xDS]</text>
+<text x="175.0" y="690.3" font-size="10.0" fill="#555555" text-anchor="middle">[xDS]</text>
+<rect x="20" y="790" width="766" height="90" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="807" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="816" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="64" y="827" font-size="11" fill="#333333">person</text>
+<rect x="30" y="836" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="847" font-size="11" fill="#333333">container</text>
+<rect x="30" y="856" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="867" font-size="11" fill="#333333">container: data store</text>
+<rect x="280" y="816" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<text x="314" y="827" font-size="11" fill="#333333">deployment node boundary</text>
+<rect x="280" y="836" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="314" y="847" font-size="11" fill="#333333">group boundary</text>
+<path d="M280,863 L304,863" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="314" y="867" font-size="11" fill="#333333">relationship (synchronous)</text>
+<path d="M530,823 L554,823" stroke="#555555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="564" y="827" font-size="11" fill="#333333">control-plane configuration</text>
 </svg>

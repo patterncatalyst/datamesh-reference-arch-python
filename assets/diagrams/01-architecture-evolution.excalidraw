@@ -1934,9 +1934,9 @@
       "link": null,
       "locked": false,
       "type": "arrow",
-      "x": 240,
+      "x": 236.2,
       "y": 444,
-      "width": 130,
+      "width": 131,
       "height": 0,
       "strokeColor": "#5a5a5a",
       "backgroundColor": "transparent",
@@ -1946,7 +1946,7 @@
           0
         ],
         [
-          130,
+          131,
           0
         ]
       ],
@@ -2013,9 +2013,9 @@
       "link": null,
       "locked": false,
       "type": "arrow",
-      "x": 490,
+      "x": 492.8,
       "y": 444,
-      "width": 130,
+      "width": 94.69999999999999,
       "height": 0,
       "strokeColor": "#5a5a5a",
       "backgroundColor": "transparent",
@@ -2025,7 +2025,7 @@
           0
         ],
         [
-          130,
+          94.69999999999999,
           0
         ]
       ],
@@ -2092,9 +2092,9 @@
       "link": null,
       "locked": false,
       "type": "arrow",
-      "x": 740,
+      "x": 772.5,
       "y": 444,
-      "width": 130,
+      "width": 71.60000000000002,
       "height": 0,
       "strokeColor": "#5a5a5a",
       "backgroundColor": "transparent",
@@ -2104,7 +2104,7 @@
           0
         ],
         [
-          130,
+          71.60000000000002,
           0
         ]
       ],

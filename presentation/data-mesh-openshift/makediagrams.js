@@ -121,7 +121,7 @@ const save = (name, svg) => {
   const s = new SVG(1180, 560);
   s.title("Four protocols, four contracts — each by fitness", "A data product exposes the protocols that fit its role, not a uniform surface");
   const api = (x, y, name, fam, kind, who, contract) => {
-    s.rect(x, y, 250, 175, fam);
+    s.rect(x, y, 235, 175, fam);
     const f = require("./svglib.js").FAM[fam];
     s.text(x + 16, y + 28, name, { size: 14, weight: 700, fill: f.head });
     s.text(x + 16, y + 52, kind, { size: 10.5, fill: "#666666", italic: true });
@@ -131,9 +131,9 @@ const save = (name, svg) => {
     s.text(x + 16, y + 166, contract, { size: 11, fill: f.head, weight: 700 });
   };
   api(90, 90, "REST", "blue", "request/response, cacheable", ["external clients cross", "the trust boundary here"], "OpenAPI");
-  api(370, 90, "gRPC", "green", "fast, strongly-typed RPC", ["synchronous service-to-", "service calls in the mesh"], "Protobuf (.proto)");
-  api(650, 90, "GraphQL", "orange", "client-shaped composition", ["one query composes reads", "across several products"], "GraphQL SDL");
-  api(930, 90, "Events", "red", "asynchronous, decoupled", ["something happened;", "downstreams react"], "Avro schema");
+  api(345, 90, "gRPC", "green", "fast, strongly-typed RPC", ["synchronous service-to-", "service calls in the mesh"], "Protobuf (.proto)");
+  api(600, 90, "GraphQL", "orange", "client-shaped composition", ["one query composes reads", "across several products"], "GraphQL SDL");
+  api(855, 90, "Events", "red", "asynchronous, decoupled", ["something happened;", "downstreams react"], "Avro schema");
   // implementation band (python)
   s.rect(90, 300, 1000, 90, "tan");
   s.text(110, 326, "IMPLEMENTED IN PYTHON", { size: 9, weight: 600, fill: "#8a7a5a" });
@@ -303,7 +303,7 @@ valueDiagram("17-value-governance", "04", "Federated computational governance", 
     { p: "03  Self-serve platform", pieces: ["OperatorHub / OLM", "GitOps", "AMQ Streams", "CloudNativePG", "KEDA"] },
     { p: "04  Federated governance", pieces: ["Service Mesh mTLS", "canary delivery", "admission policy", "Prometheus / Tempo", "Kiali"] },
   ];
-  const cw = 250, gap = 20, x0 = 90, y0 = 80, ch = 400;
+  const cw = 235, gap = 20, x0 = 90, y0 = 80, ch = 400;
   data.forEach((d, i) => {
     const x = x0 + i * (cw + gap);
     const fam = fams[i];
