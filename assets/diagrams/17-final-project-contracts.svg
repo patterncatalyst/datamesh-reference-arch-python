@@ -1,129 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-  <style>
-    .lane-bg { fill: #fdfbf7; stroke: #e0d8c8; stroke-width: 1; }
-    .lane-label { font-size: 12px; fill: #8a7a5a; letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; }
-    .service-box { fill: #e8eef7; stroke: #2c5aa0; stroke-width: 1.5; rx: 4; }
-    .service-label { font-size: 12px; fill: #1a3a6a; font-weight: 600; }
-    .registry-box { fill: #f5edd6; stroke: #c19a6b; stroke-width: 2; rx: 6; }
-    .registry-label { font-size: 15px; fill: #5a3a0a; font-weight: 700; }
-    .artifact-box { fill: #fffdf6; stroke: #c19a6b; stroke-width: 1; rx: 3; }
-    .artifact-label { font-size: 11px; fill: #5a3a0a; font-weight: 600; }
-    .artifact-sub { font-size: 9px; fill: #7a5a2a; font-family: 'SF Mono', Menlo, monospace; }
-    .catalog-box { fill: #e8f0e0; stroke: #5a8a3a; stroke-width: 2; rx: 6; }
-    .catalog-label { font-size: 15px; fill: #2a5a1a; font-weight: 700; }
-    .catalog-sub { font-size: 10px; fill: #3a6a2a; }
-    .source-box { fill: #efefef; stroke: #4a4a4a; stroke-width: 1; rx: 3; }
-    .source-label { font-size: 10px; fill: #2a2a2a; font-family: 'SF Mono', Menlo, monospace; }
-    .title { font-size: 17px; fill: #2a2a2a; font-weight: 700; }
-    .subtitle { font-size: 11px; fill: #6a5a3a; font-style: italic; }
-    .note { font-size: 10px; fill: #6a5a3a; }
-    .mono { font-size: 9px; fill: #7a5a2a; font-family: 'SF Mono', Menlo, monospace; }
-    .arrow-runtime { stroke: #c14a3a; stroke-width: 2; fill: none; }
-    .arrow-publish { stroke: #2c5aa0; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; }
-    .arrow-ingest { stroke: #5a8a3a; stroke-width: 1.5; stroke-dasharray: 2,3; fill: none; }
-    .legend-text { font-size: 10px; fill: #4a4a4a; }
-  </style>
-  <defs>
-    <marker id="ah-runtime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#c14a3a"/></marker>
-    <marker id="ah-publish" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2c5aa0"/></marker>
-    <marker id="ah-ingest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#5a8a3a"/></marker>
-  </defs>
-
-  <text x="600" y="30" text-anchor="middle" class="title">§17 — Contracts, the registry, and the catalog</text>
-  <text x="600" y="50" text-anchor="middle" class="subtitle">every protocol's contract lives in Apicurio; OpenMetadata builds lineage from it</text>
-
-  <!-- ===== TOP: the four protocol surfaces ===== -->
-  <rect x="20" y="70" width="1160" height="118" class="lane-bg"/>
-  <text x="32" y="88" class="lane-label">Protocol surfaces — each service's contract</text>
-
-  <!-- REST -->
-  <rect x="60" y="104" width="250" height="68" class="service-box"/>
-  <text x="185" y="126" text-anchor="middle" class="service-label">REST  (order-service…)</text>
-  <text x="185" y="146" text-anchor="middle" class="artifact-sub">contract = OpenAPI document</text>
-  <text x="185" y="162" text-anchor="middle" class="mono">/openapi.json  (media-type versioned)</text>
-
-  <!-- gRPC -->
-  <rect x="330" y="104" width="250" height="68" class="service-box"/>
-  <text x="455" y="126" text-anchor="middle" class="service-label">gRPC  (inventory-service)</text>
-  <text x="455" y="146" text-anchor="middle" class="artifact-sub">contract = Protobuf (.proto)</text>
-  <text x="455" y="162" text-anchor="middle" class="mono">datamesh.inventory.v1</text>
-
-  <!-- GraphQL -->
-  <rect x="600" y="104" width="250" height="68" class="service-box"/>
-  <text x="725" y="126" text-anchor="middle" class="service-label">GraphQL  (graphql-gateway)</text>
-  <text x="725" y="146" text-anchor="middle" class="artifact-sub">contract = GraphQL SDL</text>
-  <text x="725" y="162" text-anchor="middle" class="mono">schema.graphql</text>
-
-  <!-- Kafka -->
-  <rect x="870" y="104" width="270" height="68" class="service-box"/>
-  <text x="1005" y="126" text-anchor="middle" class="service-label">Kafka events  (order→notification)</text>
-  <text x="1005" y="146" text-anchor="middle" class="artifact-sub">contract = Avro schema</text>
-  <text x="1005" y="162" text-anchor="middle" class="mono">order.placed</text>
-
-  <!-- ===== MIDDLE: Apicurio registry ===== -->
-  <rect x="120" y="270" width="960" height="150" class="registry-box"/>
-  <text x="600" y="298" text-anchor="middle" class="registry-label">Apicurio Registry — the contract metadata (one home, many formats)</text>
-
-  <rect x="150" y="320" width="210" height="78" class="artifact-box"/>
-  <text x="255" y="344" text-anchor="middle" class="artifact-label">OpenAPI artifacts</text>
-  <text x="255" y="362" text-anchor="middle" class="artifact-sub">REST surfaces</text>
-  <text x="255" y="384" text-anchor="middle" class="note">discovery contract</text>
-
-  <rect x="380" y="320" width="210" height="78" class="artifact-box"/>
-  <text x="485" y="344" text-anchor="middle" class="artifact-label">Protobuf artifacts</text>
-  <text x="485" y="362" text-anchor="middle" class="artifact-sub">gRPC service defs</text>
-  <text x="485" y="384" text-anchor="middle" class="note">discovery contract</text>
-
-  <rect x="610" y="320" width="210" height="78" class="artifact-box"/>
-  <text x="715" y="344" text-anchor="middle" class="artifact-label">GraphQL SDL</text>
-  <text x="715" y="362" text-anchor="middle" class="artifact-sub">gateway schema</text>
-  <text x="715" y="384" text-anchor="middle" class="note">discovery contract</text>
-
-  <rect x="840" y="320" width="210" height="78" class="artifact-box" style="stroke-width:2; stroke:#c14a3a;"/>
-  <text x="945" y="344" text-anchor="middle" class="artifact-label">Avro schemas</text>
-  <text x="945" y="362" text-anchor="middle" class="artifact-sub">event payloads</text>
-  <text x="945" y="384" text-anchor="middle" class="note" style="fill:#c14a3a; font-weight:600;">RUNTIME contract</text>
-
-  <!-- arrows: surfaces -> registry -->
-  <!-- REST publish -->
-  <path d="M 185,172 L 255,318" class="arrow-publish" marker-end="url(#ah-publish)"/>
-  <!-- gRPC publish -->
-  <path d="M 455,172 L 485,318" class="arrow-publish" marker-end="url(#ah-publish)"/>
-  <!-- GraphQL publish -->
-  <path d="M 725,172 L 715,318" class="arrow-publish" marker-end="url(#ah-publish)"/>
-  <!-- Kafka runtime (serialize/deserialize against registry) -->
-  <path d="M 1005,172 L 945,318" class="arrow-runtime" marker-end="url(#ah-runtime)"/>
-
-  <!-- ===== BOTTOM: OpenMetadata + its other sources ===== -->
-  <rect x="120" y="500" width="960" height="150" class="catalog-box"/>
-  <text x="600" y="528" text-anchor="middle" class="catalog-label">OpenMetadata — lineage &amp; discovery metadata</text>
-  <text x="600" y="548" text-anchor="middle" class="catalog-sub">ingests contracts + data sources, assembles the "who produces / who consumes" graph</text>
-
-  <rect x="430" y="566" width="340" height="64" style="fill:#f4f9ef; stroke:#5a8a3a; stroke-width:1; rx:4;"/>
-  <text x="600" y="590" text-anchor="middle" class="catalog-sub" style="font-weight:600;">lineage graph</text>
-  <text x="600" y="610" text-anchor="middle" class="mono" style="fill:#3a6a2a;">order-service —[order.placed]→ notification-service</text>
-
-  <!-- other ingestion sources flanking -->
-  <rect x="150" y="566" width="210" height="64" class="source-box"/>
-  <text x="255" y="592" text-anchor="middle" class="source-label">Postgres schemas</text>
-  <text x="255" y="612" text-anchor="middle" class="source-label">(per service, CNPG)</text>
-
-  <rect x="840" y="566" width="210" height="64" class="source-box"/>
-  <text x="945" y="592" text-anchor="middle" class="source-label">Kafka topics</text>
-  <text x="945" y="612" text-anchor="middle" class="source-label">(Strimzi)</text>
-
-  <!-- arrows: registry + sources -> catalog (ingest) -->
-  <path d="M 600,420 L 600,564" class="arrow-ingest" marker-end="url(#ah-ingest)"/>
-  <text x="612" y="465" class="note" style="fill:#3a6a2a;">ingest contracts</text>
-  <path d="M 255,420 C 255,470 255,500 255,564" class="arrow-ingest" marker-end="url(#ah-ingest)"/>
-  <path d="M 945,420 C 945,470 945,500 945,564" class="arrow-ingest" marker-end="url(#ah-ingest)"/>
-
-  <!-- ===== legend ===== -->
-  <rect x="20" y="668" width="1160" height="40" class="lane-bg"/>
-  <line x1="40" y1="688" x2="80" y2="688" class="arrow-runtime" marker-end="url(#ah-runtime)"/>
-  <text x="90" y="692" class="legend-text">runtime contract — producer/consumer serialize against the registry (the event won't encode without it)</text>
-  <line x1="640" y1="688" x2="680" y2="688" class="arrow-publish" marker-end="url(#ah-publish)"/>
-  <text x="690" y="692" class="legend-text">publish (discovery)</text>
-  <line x1="830" y1="688" x2="870" y2="688" class="arrow-ingest" marker-end="url(#ah-ingest)"/>
-  <text x="880" y="692" class="legend-text">ingest into catalog</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Container diagram: where each contract lives</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">one runtime contract registered by its producer, three discovery contracts published by a script</text>
+<rect x="40" y="104.48" width="220" height="95.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="150.0" cy="97.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="150.0" y="133.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Developer or CI</text>
+<text x="150.0" y="148.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="150.0" y="166.5" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Runs the publish step after a</text>
+<text x="150.0" y="180.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">deploy</text>
+<rect x="40" y="330" width="220" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="150.0" y="364.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Contract publisher</text>
+<text x="150.0" y="379.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container:</text>
+<text x="150.0" y="393.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">publish-discovery-contracts.sh]</text>
+<text x="150.0" y="411.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Publishes the three discovery</text>
+<text x="150.0" y="425.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">contracts; idempotent</text>
+<rect x="460" y="80" width="240" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="580.0" y="114.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="580.0" y="128.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<text x="580.0" y="146.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Serves its OpenAPI document at</text>
+<text x="580.0" y="161.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">/openapi.json; produces order.placed</text>
+<rect x="460" y="255" width="240" height="105" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="580.0" y="289.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Git repository</text>
+<text x="580.0" y="303.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External System]</text>
+<text x="580.0" y="321.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">proto/datamesh/inventory/v1/</text>
+<text x="580.0" y="336.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">inventory.proto</text>
+<rect x="460" y="430" width="240" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="580.0" y="471.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">graphql-gateway</text>
+<text x="580.0" y="485.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Strawberry GraphQL]</text>
+<text x="580.0" y="503.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Serves its schema at /sdl</text>
+<rect x="900" y="80" width="260" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1030.0" y="114.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="1030.0" y="128.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Python, aiokafka]</text>
+<text x="1030.0" y="146.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Decodes order.placed with the registered</text>
+<text x="1030.0" y="161.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">schema</text>
+<rect x="900" y="300" width="260" height="170" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1030.0" y="352.3" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Apicurio Registry</text>
+<text x="1030.0" y="366.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Apicurio 3.3]</text>
+<text x="1030.0" y="385.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">order-placed-value (Avro, runtime);</text>
+<text x="1030.0" y="399.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">order-service-openapi,</text>
+<text x="1030.0" y="413.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">inventory-grpc-proto, graphql-gateway-sdl</text>
+<text x="1030.0" y="427.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">(discovery)</text>
+<path d="M150.0,200.0 L150.0,330.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="174.0" y="262.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Runs</text>
+<text x="174.0" y="262.9" font-size="11.0" fill="#111111" text-anchor="middle">Runs</text>
+<text x="174.0" y="275.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[shell]</text>
+<text x="174.0" y="275.6" font-size="10.0" fill="#555555" text-anchor="middle">[shell]</text>
+<path d="M250.2,330.0 L492.3,185.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="357.3" y="241.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Fetches /openapi.json</text>
+<text x="357.3" y="241.4" font-size="11.0" fill="#111111" text-anchor="middle">Fetches /openapi.json</text>
+<text x="357.3" y="254.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="357.3" y="254.1" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<path d="M260.0,368.9 L460.0,330.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="360.0" y="331.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads inventory.proto</text>
+<text x="360.0" y="331.6" font-size="11.0" fill="#111111" text-anchor="middle">Reads inventory.proto</text>
+<text x="360.0" y="344.3" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[file]</text>
+<text x="360.0" y="344.3" font-size="10.0" fill="#555555" text-anchor="middle">[file]</text>
+<path d="M260.0,413.7 L460.0,456.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="350.0" y="455.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Fetches /sdl</text>
+<text x="350.0" y="455.0" font-size="11.0" fill="#111111" text-anchor="middle">Fetches /sdl</text>
+<text x="350.0" y="467.8" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP via the KEDA interceptor]</text>
+<text x="350.0" y="467.8" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP via the KEDA interceptor]</text>
+<path d="M150.0,450.0 L150.0,600.0 L1030.0,600.0 L1030.0,470.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="634.0" y="583.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes OpenAPI, Protobuf and GraphQL SDL</text>
+<text x="634.0" y="583.9" font-size="11.0" fill="#111111" text-anchor="middle">Publishes OpenAPI, Protobuf and GraphQL SDL</text>
+<text x="634.0" y="596.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Apicurio REST v3]</text>
+<text x="634.0" y="596.6" font-size="10.0" fill="#555555" text-anchor="middle">[Apicurio REST v3]</text>
+<path d="M673.6,185.0 L900.0,312.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="792.8" y="236.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Registers order.placed schema</text>
+<text x="792.8" y="236.4" font-size="11.0" fill="#111111" text-anchor="middle">Registers order.placed schema</text>
+<text x="792.8" y="249.2" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[ccompat REST]</text>
+<text x="792.8" y="249.2" font-size="10.0" fill="#555555" text-anchor="middle">[ccompat REST]</text>
+<path d="M1030.0,185.0 L1030.0,300.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1100.0" y="240.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Fetches schema by id</text>
+<text x="1100.0" y="240.4" font-size="11.0" fill="#111111" text-anchor="middle">Fetches schema by id</text>
+<text x="1100.0" y="253.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[ccompat REST]</text>
+<text x="1100.0" y="253.1" font-size="10.0" fill="#555555" text-anchor="middle">[ccompat REST]</text>
+<rect x="20" y="640" width="416" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="657" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="666" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="64" y="677" font-size="11" fill="#333333">person</text>
+<rect x="30" y="686" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="697" font-size="11" fill="#333333">container</text>
+<rect x="230" y="666" width="26" height="13" rx="3" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
+<text x="264" y="677" font-size="11" fill="#333333">external system</text>
+<path d="M230,693 L254,693" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="264" y="697" font-size="11" fill="#333333">relationship (synchronous)</text>
 </svg>

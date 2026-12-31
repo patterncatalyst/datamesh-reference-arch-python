@@ -82,7 +82,7 @@ own: it tells you the *shape* of each contract, but not which products exist, wh
 them, who consumes whom, or where a given piece of data ultimately came from. That's
 the catalog's job.
 
-![Contracts in the registry, discovery and lineage in the catalog]({{ '/assets/diagrams/17-contracts-registry-catalog.svg' | relative_url }})
+![The catalog: on-demand jobs read Postgres and Kafka into OpenMetadata and record the orders to notifications lineage]({{ '/assets/diagrams/17-contracts-registry-catalog.svg' | relative_url }})
 
 This final project layers **OpenMetadata** on top as the catalog. It ingests from the
 registry (the contracts), from the database (the schemas each domain owns), and from

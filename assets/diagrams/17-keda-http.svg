@@ -1,6 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 500" font-family="Helvetica, -apple-system, 'Segoe UI', Roboto, sans-serif"><rect x="0" y="0" width="1180" height="500" fill="#ffffff"/><defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/></marker>
-<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c14a3a"/></marker>
-<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5aa0"/></marker>
-<marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a8a3a"/></marker>
-</defs><text x="590" y="32" font-size="18" fill="#2a2a2a" text-anchor="middle" font-weight="700">KEDA HTTP add-on — scaling the read gateway on request volume</text><text x="590" y="51" font-size="12" fill="#666666" text-anchor="middle" font-style="italic">A synchronous read product's demand is incoming queries, including down to zero</text><rect x="90" y="110" width="230" height="110" fill="#fbe8d8" stroke="#c97a3a" stroke-width="1.5" rx="6"/><text x="205" y="138" font-size="12.5" fill="#7a3a0a" text-anchor="middle" font-weight="700">incoming queries</text><text x="205" y="165" font-size="10.5" fill="#3a3a3a" text-anchor="middle">HTTP request volume</text><rect x="120" y="182" width="170" height="26" fill="#fbe8d8" stroke="#c97a3a" stroke-width="1.5" rx="13"/><text x="205" y="199" font-size="11" fill="#7a3a0a" text-anchor="middle" font-weight="700">0 → bursts → 0</text><rect x="420" y="110" width="270" height="110" fill="#e8f0e0" stroke="#5a8a3a" stroke-width="1.5" rx="6"/><text x="555" y="136" font-size="12.5" fill="#2a5a1a" text-anchor="middle" font-weight="700">KEDA HTTP add-on</text><text x="555" y="160" font-size="10" fill="#3a3a3a" text-anchor="middle">interceptor counts requests,</text><text x="555" y="175" font-size="10" fill="#3a3a3a" text-anchor="middle">holds them while scaling up</text><line x1="320" y1="165" x2="420" y2="165" stroke="#c97a3a" stroke-width="1.8" marker-end="url(#arr)"/><rect x="800" y="110" width="290" height="110" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="945" y="138" font-size="12.5" fill="#1a3a6a" text-anchor="middle" font-weight="700">graphql-gateway</text><text x="945" y="162" font-size="10.5" fill="#3a3a3a" text-anchor="middle">scales with request rate</text><rect x="835" y="182" width="220" height="26" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="13"/><text x="945" y="199" font-size="11" fill="#1a3a6a" text-anchor="middle" font-weight="700">0 → N replicas</text><line x1="690" y1="165" x2="800" y2="165" stroke="#5a8a3a" stroke-width="1.8" marker-end="url(#arrG)"/><rect x="90" y="280" width="1000" height="95" fill="#fdf0ec" stroke="#c14a3a" stroke-width="1.5" rx="6"/><text x="110" y="308" font-size="10" fill="#8a7a5a" text-anchor="start" font-weight="600">A DELIBERATE PLACEMENT DECISION</text><text x="110" y="332" font-size="11.5" fill="#3a3a3a" text-anchor="start">HTTP scaling goes on the gateway — NOT on order-service.</text><text x="110" y="352" font-size="11.5" fill="#3a3a3a" text-anchor="start">order-service carries the canary; HTTP-scaling a service whose traffic is split by weight would have the two mechanisms fight over the same pods.</text><rect x="90" y="400" width="1000" height="56" fill="#ffffff" stroke="#c19a6b" stroke-width="1.5" rx="6"/><text x="110" y="432" font-size="11" fill="#666666" text-anchor="start" font-style="italic">At rest (scaled to zero) the HTTP scaler reports "unknown" until the first request arrives — expected, not a fault.</text><text x="590" y="484" font-size="12" fill="#6a5a3a" text-anchor="middle" font-style="italic">Match the scaler to the workload: lag for the consumer, requests for the gateway, and neither on the canaried service.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="830" y="200" font-size="11" fill="#555" text-anchor="start">Autoscaling order-service would put</text>
+<text x="830" y="217" font-size="11" fill="#555" text-anchor="start">replica counts and canary weights</text>
+<text x="830" y="234" font-size="11" fill="#555" text-anchor="start">in charge of the same pods.</text>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Deployment diagram: which workload each scaler drives</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">lag for the consumer, requests for the gateway, neither on the canaried service</text>
+<rect x="20" y="80" width="1160" height="570" rx="8" fill="#fcfcfc" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="32" y="99" font-size="12.5" font-weight="700" fill="#333333">minikube profile datamesh</text>
+<text x="32" y="114" font-size="10.5" fill="#666666">[Deployment Node: Kubernetes 1.36]</text>
+<rect x="40" y="130" width="290" height="275" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="52" y="149" font-size="12.5" font-weight="700" fill="#333333">keda</text>
+<text x="52" y="164" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="40" y="430" width="290" height="175" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="52" y="449" font-size="12.5" font-weight="700" fill="#333333">istio-system</text>
+<text x="52" y="464" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="440" y="130" width="720" height="500" rx="8" fill="#f6f8fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="452" y="149" font-size="12.5" font-weight="700" fill="#333333">datamesh</text>
+<text x="452" y="164" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="60" y="180" width="250" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="185.0" y="225.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">KEDA operator</text>
+<text x="185.0" y="240.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: KEDA, Kafka scaler]</text>
+<rect x="60" y="290" width="250" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="185.0" y="335.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">HTTP add-on</text>
+<text x="185.0" y="349.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: interceptor and scaler]</text>
+<rect x="60" y="485" width="250" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="185.0" y="530.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-ingressgateway</text>
+<text x="185.0" y="544.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy]</text>
+<rect x="470" y="180" width="320" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="630.0" y="216.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="630.0" y="230.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Python, aiokafka]</text>
+<text x="630.0" y="249.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">0 to 3 replicas (ScaledObject)</text>
+<rect x="470" y="290" width="320" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="630.0" y="326.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">graphql-gateway</text>
+<text x="630.0" y="340.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Strawberry GraphQL]</text>
+<text x="630.0" y="358.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">0 to 3 replicas (HTTPScaledObject)</text>
+<rect x="830" y="415" width="310" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="985.0" y="444.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service v1</text>
+<text x="985.0" y="458.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<text x="985.0" y="476.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Fixed replicas: no autoscaler on the canaried</text>
+<text x="985.0" y="491.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">service</text>
+<rect x="830" y="525" width="310" height="95" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="985.0" y="561.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service v2</text>
+<text x="985.0" y="575.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<text x="985.0" y="593.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Fixed replicas</text>
+<path d="M310.0,227.5 L470.0,227.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="390.0" y="217.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Scales on consumer lag</text>
+<text x="390.0" y="217.6" font-size="11.0" fill="#111111" text-anchor="middle">Scales on consumer lag</text>
+<path d="M310.0,337.5 L470.0,337.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="390.0" y="327.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Scales on request rate</text>
+<text x="390.0" y="327.6" font-size="11.0" fill="#111111" text-anchor="middle">Scales on request rate</text>
+<path d="M310.0,521.6 L830.0,476.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="492.0" y="485.5" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Splits traffic by weight</text>
+<text x="492.0" y="485.5" font-size="11.0" fill="#111111" text-anchor="middle">Splits traffic by weight</text>
+<text x="492.0" y="498.3" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="492.0" y="498.3" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<path d="M310.0,538.8 L830.0,564.8" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="20" y="665" width="706" height="50" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="682" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="691" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="702" font-size="11" fill="#333333">container</text>
+<rect x="260" y="691" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<text x="294" y="702" font-size="11" fill="#333333">deployment node boundary</text>
+<path d="M490,698 L514,698" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="524" y="702" font-size="11" fill="#333333">relationship (synchronous)</text>
+</svg>

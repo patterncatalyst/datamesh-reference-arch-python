@@ -1,86 +1,66 @@
-<svg width="100%" viewBox="0 0 920 500" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif" font-size="14">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 L 0 40" fill="none" stroke="#ebe5d6" stroke-width="0.5"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e5e5e"/>
-    </marker>
-    <marker id="arrow-thin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8170"/>
-    </marker>
-  </defs>
-  <style>
-    .blue       { fill: #dbe6f1; stroke: #4a7bb8; stroke-width: 1.5; }
-    .blue-pale  { fill: #e8eff7; stroke: #4a7bb8; stroke-width: 1.2; }
-    .tan        { fill: #ebe1cc; stroke: #a08456; stroke-width: 1.5; }
-    .neutral    { fill: #ebebe5; stroke: #5e5e5e; stroke-width: 1.2; }
-    .label      { fill: #2c2c2c; }
-    .sublabel   { fill: #5e5e5e; font-size: 11px; }
-    .title      { fill: #2c2c2c; font-weight: 600; font-size: 16px; }
-    .mono       { font-family: ui-monospace, SFMono-Regular, Menlo, "Courier New", monospace; font-size: 12px; fill: #2c2c2c; }
-    .mono-sm    { font-family: ui-monospace, SFMono-Regular, Menlo, "Courier New", monospace; font-size: 10px; fill: #5e5e5e; }
-    .arrow      { stroke: #5e5e5e; stroke-width: 1.5; fill: none; }
-    .control-arrow { stroke: #8a8170; stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
-    .arrow-label { fill: #5e5e5e; font-size: 11px; font-style: italic; }
-    .footnote { fill: #5e5e5e; font-size: 11px; font-style: italic; }
-  </style>
-
-  <rect width="920" height="500" fill="#fdfbf7"/>
-  <rect width="920" height="500" fill="url(#grid)"/>
-
-  <text x="460" y="40" text-anchor="middle" class="title">KEDA HTTP add-on — data flow and control loop</text>
-
-  <rect x="40" y="200" width="110" height="80" rx="4" class="tan"/>
-  <text x="95" y="226" text-anchor="middle" class="label">External</text>
-  <text x="95" y="244" text-anchor="middle" class="label">client</text>
-  <text x="95" y="263" text-anchor="middle" class="mono-sm">curl / hey</text>
-
-  <rect x="200" y="160" width="260" height="160" rx="4" class="blue"/>
-  <text x="330" y="184" text-anchor="middle" class="label">Interceptor</text>
-  <text x="330" y="201" text-anchor="middle" class="sublabel">terminates HTTP, queues per-host</text>
-  <rect x="220" y="220" width="220" height="80" rx="3" class="blue-pale"/>
-  <text x="330" y="240" text-anchor="middle" class="sublabel">request queue (depth = N)</text>
-  <rect x="232" y="252" width="22" height="32" rx="2" fill="#b8c8de" stroke="#4a7bb8" stroke-width="0.8"/>
-  <rect x="262" y="252" width="22" height="32" rx="2" fill="#b8c8de" stroke="#4a7bb8" stroke-width="0.8"/>
-  <rect x="292" y="252" width="22" height="32" rx="2" fill="#b8c8de" stroke="#4a7bb8" stroke-width="0.8"/>
-  <rect x="322" y="252" width="22" height="32" rx="2" fill="#b8c8de" stroke="#4a7bb8" stroke-width="0.8"/>
-  <rect x="352" y="252" width="22" height="32" rx="2" fill="#b8c8de" stroke="#4a7bb8" stroke-width="0.8"/>
-  <rect x="382" y="252" width="22" height="32" rx="2" fill="#b8c8de" stroke="#4a7bb8" stroke-width="0.8"/>
-  <text x="416" y="273" class="mono-sm">…</text>
-
-  <rect x="510" y="180" width="140" height="60" rx="4" class="blue"/>
-  <text x="580" y="204" text-anchor="middle" class="label">Backend Pod</text>
-  <text x="580" y="222" text-anchor="middle" class="mono">nginx</text>
-
-  <rect x="510" y="260" width="140" height="60" rx="4" class="blue"/>
-  <text x="580" y="284" text-anchor="middle" class="label">Backend Pod</text>
-  <text x="580" y="302" text-anchor="middle" class="mono">nginx</text>
-
-  <rect x="700" y="80" width="180" height="64" rx="4" class="neutral"/>
-  <text x="790" y="104" text-anchor="middle" class="label">KEDA scaler</text>
-  <text x="790" y="122" text-anchor="middle" class="sublabel">polls interceptor for</text>
-  <text x="790" y="135" text-anchor="middle" class="sublabel">queue-depth metric</text>
-
-  <rect x="700" y="180" width="180" height="64" rx="4" class="neutral"/>
-  <text x="790" y="204" text-anchor="middle" class="label">KEDA operator</text>
-  <text x="790" y="222" text-anchor="middle" class="sublabel">reconciles</text>
-  <text x="790" y="235" text-anchor="middle" class="mono">HTTPScaledObject</text>
-
-  <path d="M 150 240 L 196 240" class="arrow" marker-end="url(#arrow)"/>
-  <text x="173" y="232" text-anchor="middle" class="arrow-label">HTTP</text>
-
-  <path d="M 460 210 L 506 210" class="arrow" marker-end="url(#arrow)"/>
-  <path d="M 460 240 Q 480 270 506 282" class="arrow" marker-end="url(#arrow)"/>
-  <text x="475" y="200" class="arrow-label">forwards</text>
-
-  <path d="M 700 112 Q 540 130 460 200" class="control-arrow" marker-end="url(#arrow-thin)"/>
-  <text x="540" y="120" class="arrow-label">reads queue depth</text>
-
-  <path d="M 700 212 Q 670 250 654 280" class="control-arrow" marker-end="url(#arrow-thin)"/>
-  <text x="688" y="262" class="arrow-label">scale 0 ↔ N</text>
-
-  <text x="460" y="408" text-anchor="middle" class="sublabel">When backend replicas = 0, interceptor holds the request until the operator brings a Pod up — caller sees added latency, not a 503.</text>
-
-  <text x="460" y="468" text-anchor="middle" class="footnote">Solid arrows = HTTP traffic. Dashed arrows = control loop: scaler measures, operator decides, Deployment changes.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Dynamic diagram: the KEDA HTTP add-on wakes the gateway</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">at zero replicas the caller sees added latency, not an error</text>
+<rect x="370" y="90" width="810" height="470" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="382" y="109" font-size="12.5" font-weight="700" fill="#333333">Data mesh</text>
+<text x="382" y="124" font-size="10.5" fill="#666666">[Software System]</text>
+<rect x="20" y="184.48" width="170" height="95.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="105.0" cy="177.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="105.0" y="221.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">API client</text>
+<text x="105.0" y="235.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="105.0" y="253.7" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">curl or hey on the host</text>
+<rect x="400" y="160" width="260" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="530.0" y="201.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">HTTP add-on interceptor</text>
+<text x="530.0" y="216.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: KEDA HTTP add-on]</text>
+<text x="530.0" y="234.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">NodePort 30081; routes on Host</text>
+<text x="530.0" y="248.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">graphql-gateway.datamesh; holds requests</text>
+<rect x="900" y="165" width="260" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1030.0" y="208.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">graphql-gateway</text>
+<text x="1030.0" y="223.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Strawberry GraphQL]</text>
+<text x="1030.0" y="241.5" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Deployment, 0 to 3 replicas</text>
+<rect x="400" y="420" width="260" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="530.0" y="461.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">HTTP add-on scaler</text>
+<text x="530.0" y="475.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: KEDA HTTP add-on]</text>
+<text x="530.0" y="493.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Reports pending requests per host</text>
+<rect x="900" y="420" width="260" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1030.0" y="454.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">KEDA operator</text>
+<text x="1030.0" y="468.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: KEDA]</text>
+<text x="1030.0" y="486.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">HTTPScaledObject: 1 replica per 5</text>
+<text x="1030.0" y="501.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">concurrent requests, 0 after 30 s idle</text>
+<path d="M190.0,220.0 L400.0,220.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="285.0" y="193.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">1. Sends a GraphQL query</text>
+<text x="285.0" y="193.9" font-size="11.0" fill="#111111" text-anchor="middle">1. Sends a GraphQL query</text>
+<text x="285.0" y="206.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP, 127.0.0.1:8081]</text>
+<text x="285.0" y="206.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP, 127.0.0.1:8081]</text>
+<path d="M530.0,420.0 L530.0,280.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="602.0" y="347.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">2. Reads pending requests</text>
+<text x="602.0" y="347.9" font-size="11.0" fill="#111111" text-anchor="middle">2. Reads pending requests</text>
+<text x="602.0" y="360.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="602.0" y="360.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<path d="M900.0,472.5 L660.0,472.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="780.0" y="450.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">3. Asks for the metric</text>
+<text x="780.0" y="450.4" font-size="11.0" fill="#111111" text-anchor="middle">3. Asks for the metric</text>
+<text x="780.0" y="463.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[gRPC external scaler]</text>
+<text x="780.0" y="463.1" font-size="10.0" fill="#555555" text-anchor="middle">[gRPC external scaler]</text>
+<path d="M1030.0,420.0 L1030.0,275.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1084.0" y="345.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">4. Scales 0 to 1</text>
+<text x="1084.0" y="345.4" font-size="11.0" fill="#111111" text-anchor="middle">4. Scales 0 to 1</text>
+<text x="1084.0" y="358.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Kubernetes API]</text>
+<text x="1084.0" y="358.1" font-size="10.0" fill="#555555" text-anchor="middle">[Kubernetes API]</text>
+<path d="M660.0,220.0 L900.0,220.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="780.0" y="195.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">5. Forwards the held request</text>
+<text x="780.0" y="195.9" font-size="11.0" fill="#111111" text-anchor="middle">5. Forwards the held request</text>
+<text x="780.0" y="208.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="780.0" y="208.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<rect x="20" y="585" width="706" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="602" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="611" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="64" y="622" font-size="11" fill="#333333">person</text>
+<rect x="30" y="631" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="642" font-size="11" fill="#333333">container</text>
+<rect x="260" y="611" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="294" y="622" font-size="11" fill="#333333">software system boundary</text>
+<path d="M260,638 L284,638" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="294" y="642" font-size="11" fill="#333333">relationship (synchronous)</text>
 </svg>

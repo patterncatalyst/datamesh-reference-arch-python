@@ -238,7 +238,7 @@ const save = (name, svg) => {
    4.  DATA MESH — DECENTRALIZED DOMAIN OWNERSHIP
    ======================================================================== */
 (() => {
-  const s = new SVG(1180, 520);
+  const s = new SVG(1180, 580);
   s.title("Data mesh — decentralized, domain-owned data products",
           "Each domain owns its data as a product; the platform and governance make them interoperable");
 
@@ -300,7 +300,7 @@ const save = (name, svg) => {
   s.arrow(colRX, gridY0 + cardH + 4, colRX, gridY0 + cardH + gapY - 4, { color: "#c14a3a", marker: "arrR", w: 1.4 });
 
   // ---- bottom band: self-serve data platform ----
-  const platY = 460, platH = 44;
+  const platY = 480, platH = 44;
   s.rect(60, platY, 1060, platH, "tan");
   s.text(590, platY + 20, "Self-serve data platform", { size: 13, anchor: "middle", weight: 700, fill: FAM.tan.head });
   s.text(590, platY + 38, "shared infrastructure every domain consumes — streaming, storage, mesh, observability", { size: 10.5, anchor: "middle", italic: true, fill: "#666666" });
@@ -397,8 +397,9 @@ const save = (name, svg) => {
     s.text(x, bandY + 48, orgLabels[i], { size: 11, anchor: "middle", weight: 700, fill: FAM[c.fam].head });
     // small connecting arrows
     if (i < 3) {
-      const ax1 = x + 60;
-      const ax2 = x0 + (i + 1) * (colW + gap) + colW / 2 - 60;
+      const half = (txt) => txt.length * 6.6 / 2 + 10;
+      const ax1 = x + half(orgLabels[i]);
+      const ax2 = x0 + (i + 1) * (colW + gap) + colW / 2 - half(orgLabels[i + 1]);
       s.arrow(ax1, bandY + 44, ax2, bandY + 44, { color: "#5a5a5a", w: 1.2 });
     }
   });

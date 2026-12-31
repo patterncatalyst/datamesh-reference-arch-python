@@ -1,6 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" font-family="Helvetica, -apple-system, 'Segoe UI', Roboto, sans-serif"><rect x="0" y="0" width="1180" height="560" fill="#ffffff"/><defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/></marker>
-<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c14a3a"/></marker>
-<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5aa0"/></marker>
-<marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a8a3a"/></marker>
-</defs><text x="590" y="32" font-size="18" fill="#2a2a2a" text-anchor="middle" font-weight="700">The service mesh — sidecars, mTLS, and traffic shifting</text><text x="590" y="51" font-size="12" fill="#666666" text-anchor="middle" font-style="italic">Istio / OpenShift Service Mesh: the data plane is a sidecar beside every product</text><rect x="120" y="120" width="250" height="150" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="245" y="145" font-size="13" fill="#1a3a6a" text-anchor="middle" font-weight="700">order-service</text><rect x="140" y="160" width="100" height="90" fill="#ffffff" stroke="#5a8a3a" stroke-width="1.5" rx="6"/><text x="190" y="185" font-size="10.5" fill="#2a5a1a" text-anchor="middle">app</text><text x="190" y="200" font-size="10.5" fill="#2a5a1a" text-anchor="middle">container</text><rect x="250" y="160" width="100" height="90" fill="#fdf0ec" stroke="#c14a3a" stroke-width="1.5" rx="6"/><text x="300" y="185" font-size="10" fill="#a8331f" text-anchor="middle">istio-proxy</text><text x="300" y="199" font-size="10" fill="#a8331f" text-anchor="middle">(Envoy)</text><text x="300" y="213" font-size="10" fill="#a8331f" text-anchor="middle">sidecar</text><rect x="640" y="120" width="250" height="150" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="765" y="145" font-size="13" fill="#1a3a6a" text-anchor="middle" font-weight="700">inventory-service</text><rect x="660" y="160" width="100" height="90" fill="#ffffff" stroke="#5a8a3a" stroke-width="1.5" rx="6"/><text x="710" y="185" font-size="10.5" fill="#2a5a1a" text-anchor="middle">app</text><text x="710" y="200" font-size="10.5" fill="#2a5a1a" text-anchor="middle">container</text><rect x="770" y="160" width="100" height="90" fill="#fdf0ec" stroke="#c14a3a" stroke-width="1.5" rx="6"/><text x="820" y="185" font-size="10" fill="#a8331f" text-anchor="middle">istio-proxy</text><text x="820" y="199" font-size="10" fill="#a8331f" text-anchor="middle">(Envoy)</text><text x="820" y="213" font-size="10" fill="#a8331f" text-anchor="middle">sidecar</text><line x1="420" y1="205" x2="770" y2="205" stroke="#c14a3a" stroke-width="2" marker-end="url(#arrR)"/><text x="595" y="195" font-size="11" fill="#a8331f" text-anchor="middle" font-weight="700">mutual TLS</text><text x="595" y="300" font-size="10" fill="#666666" text-anchor="middle" font-style="italic">encrypted + authenticated, no app code</text><rect x="360" y="330" width="460" height="80" fill="#f5edd6" stroke="#c19a6b" stroke-width="1.5" rx="6"/><text x="590" y="358" font-size="12.5" fill="#5a3a0a" text-anchor="middle" font-weight="700">istiod — the control plane</text><text x="590" y="380" font-size="10.5" fill="#3a3a3a" text-anchor="middle">issues identities/certs · pushes routing + policy to every sidecar</text><line x1="450" y1="330" x2="300" y2="272" stroke="#c19a6b" stroke-width="1.4" marker-end="url(#arr)" stroke-dasharray="4 3"/><line x1="730" y1="330" x2="860" y2="272" stroke="#c19a6b" stroke-width="1.4" marker-end="url(#arr)" stroke-dasharray="4 3"/><rect x="120" y="450" width="940" height="70" fill="#e8f0e0" stroke="#5a8a3a" stroke-width="1.5" rx="6"/><text x="140" y="478" font-size="12" fill="#2a5a1a" text-anchor="start" font-weight="700">Traffic shifting (canary):</text><rect x="370" y="462" width="150" height="26" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="13"/><text x="445" y="479" font-size="11" fill="#1a3a6a" text-anchor="middle" font-weight="700">v1 — 90%</text><rect x="540" y="462" width="150" height="26" fill="#fbe8d8" stroke="#c97a3a" stroke-width="1.5" rx="13"/><text x="615" y="479" font-size="11" fill="#7a3a0a" text-anchor="middle" font-weight="700">v2 — 10%</text><text x="820" y="478" font-size="11" fill="#3a3a3a" text-anchor="start">weights move 90/10 → 50/50 → 0/100</text><text x="820" y="498" font-size="10" fill="#666666" text-anchor="start" font-style="italic">the mesh splits live traffic; no client change</text><text x="590" y="544" font-size="12" fill="#6a5a3a" text-anchor="middle" font-style="italic">The mesh sits between products: it secures their traffic and routes it — both as platform properties, not application code.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="1160" y="520" font-size="11" fill="#555" text-anchor="end">Rollback is the same edit in reverse; no client changes.</text>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Dynamic diagram: a canary request through the mesh</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">re-applying the VirtualService moves the weights: 90/10, then 50/50, then 0/100</text>
+<rect x="360" y="90" width="820" height="440" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="372" y="109" font-size="12.5" font-weight="700" fill="#333333">Data mesh</text>
+<text x="372" y="124" font-size="10.5" fill="#666666">[Software System]</text>
+<rect x="20" y="274.48" width="170" height="95.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="105.0" cy="267.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="105.0" y="311.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">API client</text>
+<text x="105.0" y="325.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="105.0" y="343.7" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">curl on the host</text>
+<rect x="390" y="255" width="230" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="505.0" y="291.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-ingressgateway</text>
+<text x="505.0" y="306.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy, Istio Gateway]</text>
+<text x="505.0" y="324.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Applies the order-service</text>
+<text x="505.0" y="338.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">VirtualService</text>
+<rect x="680" y="120" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="795.0" y="161.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service v1</text>
+<text x="795.0" y="175.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<text x="795.0" y="194.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Serves the v1 contract</text>
+<rect x="680" y="400" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="795.0" y="434.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service v2</text>
+<text x="795.0" y="448.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<text x="795.0" y="466.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Adds currency to the order (v2</text>
+<text x="795.0" y="481.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">contract)</text>
+<rect x="990" y="255" width="180" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1080.0" y="307.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">inventory-service</text>
+<text x="1080.0" y="322.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI, gRPC]</text>
+<path d="M190.0,310.0 L390.0,310.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="270.0" y="283.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">1. Sends a request</text>
+<text x="270.0" y="283.9" font-size="11.0" fill="#111111" text-anchor="middle">1. Sends a request</text>
+<text x="270.0" y="296.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP, 127.0.0.1:8088]</text>
+<text x="270.0" y="296.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP, 127.0.0.1:8088]</text>
+<path d="M620.0,255.5 L684.3,225.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="602.1" y="228.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">2. Routes 90% of requests</text>
+<text x="602.1" y="228.1" font-size="11.0" fill="#111111" text-anchor="middle">2. Routes 90% of requests</text>
+<text x="602.1" y="240.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[subset v1]</text>
+<text x="602.1" y="240.9" font-size="10.0" fill="#555555" text-anchor="middle">[subset v1]</text>
+<path d="M616.9,365.0 L688.2,400.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="602.5" y="390.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">3. Routes 10% of requests</text>
+<text x="602.5" y="390.4" font-size="11.0" fill="#111111" text-anchor="middle">3. Routes 10% of requests</text>
+<text x="602.5" y="403.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[subset v2]</text>
+<text x="602.5" y="403.1" font-size="10.0" fill="#555555" text-anchor="middle">[subset v2]</text>
+<path d="M903.8,225.0 L990.0,266.6" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="990.9" y="233.7" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">4. Checks stock</text>
+<text x="990.9" y="233.7" font-size="11.0" fill="#111111" text-anchor="middle">4. Checks stock</text>
+<text x="990.9" y="246.4" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[gRPC, mTLS]</text>
+<text x="990.9" y="246.4" font-size="10.0" fill="#555555" text-anchor="middle">[gRPC, mTLS]</text>
+<path d="M900.0,400.0 L990.0,355.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="989.0" y="385.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">4. Checks stock</text>
+<text x="989.0" y="385.4" font-size="11.0" fill="#111111" text-anchor="middle">4. Checks stock</text>
+<text x="989.0" y="398.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[gRPC, mTLS]</text>
+<text x="989.0" y="398.1" font-size="10.0" fill="#555555" text-anchor="middle">[gRPC, mTLS]</text>
+<rect x="20" y="560" width="706" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="577" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="586" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="64" y="597" font-size="11" fill="#333333">person</text>
+<rect x="30" y="606" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="617" font-size="11" fill="#333333">container</text>
+<rect x="260" y="586" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="294" y="597" font-size="11" fill="#333333">software system boundary</text>
+<path d="M260,613 L284,613" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="294" y="617" font-size="11" fill="#333333">relationship (synchronous)</text>
+</svg>

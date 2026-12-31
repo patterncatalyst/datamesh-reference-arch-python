@@ -1,6 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" font-family="Helvetica, -apple-system, 'Segoe UI', Roboto, sans-serif"><rect x="0" y="0" width="1180" height="540" fill="#ffffff"/><defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/></marker>
-<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c14a3a"/></marker>
-<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5aa0"/></marker>
-<marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a8a3a"/></marker>
-</defs><text x="590" y="32" font-size="18" fill="#2a2a2a" text-anchor="middle" font-weight="700">Observability — the mesh emits, the platform collects</text><text x="590" y="51" font-size="12" fill="#666666" text-anchor="middle" font-style="italic">Metrics, traces, and the live topology, mostly without touching application code</text><rect x="120" y="90" width="170" height="70" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="205" y="122" font-size="11.5" fill="#1a3a6a" text-anchor="middle" font-weight="700">order-svc</text><text x="205" y="142" font-size="9.5" fill="#666666" text-anchor="middle">+ sidecar</text><line x1="205" y1="160" x2="205" y2="215" stroke="#5a5a5a" stroke-width="1.4" marker-end="url(#arr)"/><rect x="320" y="90" width="170" height="70" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="405" y="122" font-size="11.5" fill="#1a3a6a" text-anchor="middle" font-weight="700">inventory-svc</text><text x="405" y="142" font-size="9.5" fill="#666666" text-anchor="middle">+ sidecar</text><line x1="405" y1="160" x2="405" y2="215" stroke="#5a5a5a" stroke-width="1.4" marker-end="url(#arr)"/><rect x="520" y="90" width="170" height="70" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="605" y="122" font-size="11.5" fill="#1a3a6a" text-anchor="middle" font-weight="700">gateway-svc</text><text x="605" y="142" font-size="9.5" fill="#666666" text-anchor="middle">+ sidecar</text><line x1="605" y1="160" x2="605" y2="215" stroke="#5a5a5a" stroke-width="1.4" marker-end="url(#arr)"/><text x="420" y="195" font-size="10.5" fill="#666666" text-anchor="middle" font-style="italic">metrics + traces (OTLP)</text><rect x="120" y="220" width="570" height="56" fill="#f5edd6" stroke="#c19a6b" stroke-width="1.5" rx="6"/><text x="405" y="254" font-size="12" fill="#5a3a0a" text-anchor="middle" font-weight="700">OTEL Collector — receives OTLP, fans out</text><line x1="260" y1="276" x2="245" y2="320" stroke="#c19a6b" stroke-width="1.4" marker-end="url(#arr)"/><line x1="405" y1="276" x2="530" y2="320" stroke="#c19a6b" stroke-width="1.4" marker-end="url(#arr)"/><line x1="560" y1="276" x2="815" y2="320" stroke="#c19a6b" stroke-width="1.4" marker-end="url(#arr)"/><rect x="120" y="320" width="250" height="90" fill="#e8f0e0" stroke="#5a8a3a" stroke-width="1.5" rx="6"/><text x="245" y="348" font-size="12.5" fill="#3a3a3a" text-anchor="middle" font-weight="700">Prometheus</text><text x="245" y="370" font-size="10.5" fill="#3a3a3a" text-anchor="middle">scrapes mesh metrics:</text><text x="245" y="385" font-size="10.5" fill="#3a3a3a" text-anchor="middle">rates, errors, latency, lag</text><rect x="405" y="320" width="250" height="90" fill="#fbe8d8" stroke="#c97a3a" stroke-width="1.5" rx="6"/><text x="530" y="348" font-size="12.5" fill="#3a3a3a" text-anchor="middle" font-weight="700">Tempo</text><text x="530" y="370" font-size="10.5" fill="#3a3a3a" text-anchor="middle">stores distributed traces:</text><text x="530" y="385" font-size="10.5" fill="#3a3a3a" text-anchor="middle">spans across products</text><rect x="815" y="320" width="250" height="90" fill="#fdf0ec" stroke="#c14a3a" stroke-width="1.5" rx="6"/><text x="940" y="348" font-size="12.5" fill="#3a3a3a" text-anchor="middle" font-weight="700">Kiali</text><text x="940" y="370" font-size="10.5" fill="#3a3a3a" text-anchor="middle">live mesh topology:</text><text x="940" y="385" font-size="10.5" fill="#3a3a3a" text-anchor="middle">who calls whom, canary split</text><rect x="120" y="440" width="690" height="60" fill="#e8eef7" stroke="#2c5aa0" stroke-width="1.5" rx="6"/><text x="465" y="476" font-size="12" fill="#1a3a6a" text-anchor="middle" font-weight="700">Grafana — one pane: dashboards over metrics + traces, correlated</text><line x1="245" y1="410" x2="360" y2="440" stroke="#5a8a3a" stroke-width="1.3" marker-end="url(#arr)"/><line x1="530" y1="410" x2="500" y2="440" stroke="#c97a3a" stroke-width="1.3" marker-end="url(#arr)"/><rect x="880" y="440" width="180" height="60" fill="#fdf0ec" stroke="#c14a3a" stroke-width="1.5" rx="6"/><text x="970" y="466" font-size="11" fill="#a8331f" text-anchor="middle" font-weight="700">live view</text><text x="970" y="484" font-size="10" fill="#3a3a3a" text-anchor="middle">during demos</text><text x="590" y="524" font-size="12" fill="#6a5a3a" text-anchor="middle" font-style="italic">The sidecars already measure the traffic they carry — most of this is observability you get from the platform, not code you write.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="600.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Container diagram: observability across the data products</text>
+<text x="600.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">services export spans, sidecars expose request metrics, the platform collects and correlates</text>
+<rect x="20" y="215" width="260" height="575" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="32" y="234" font-size="12.5" font-weight="700" fill="#333333">Data mesh</text>
+<text x="32" y="249" font-size="10.5" fill="#666666">[Software System]</text>
+<rect x="470" y="215" width="690" height="575" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="482" y="234" font-size="12.5" font-weight="700" fill="#333333">Observability platform</text>
+<rect x="900" y="94.48" width="250" height="90.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="1025.0" cy="87.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="1025.0" y="128.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Operator</text>
+<text x="1025.0" y="143.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="1025.0" y="161.2" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Investigates latency and errors</text>
+<rect x="40" y="260" width="220" height="75" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="150.0" y="295.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">graphql-gateway</text>
+<text x="150.0" y="309.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Strawberry GraphQL]</text>
+<rect x="40" y="355" width="220" height="75" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="150.0" y="390.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="150.0" y="404.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI]</text>
+<rect x="40" y="450" width="220" height="75" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="150.0" y="485.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">inventory-service</text>
+<text x="150.0" y="499.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: FastAPI, gRPC]</text>
+<rect x="40" y="545" width="220" height="75" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="150.0" y="580.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="150.0" y="594.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Python, aiokafka]</text>
+<rect x="40" y="670" width="220" height="100" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="150.0" y="701.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">istio-proxy sidecars</text>
+<text x="150.0" y="716.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Envoy]</text>
+<text x="150.0" y="734.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Request metrics for every meshed</text>
+<text x="150.0" y="748.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">pod</text>
+<rect x="500" y="390" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="615.0" y="431.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Tempo</text>
+<text x="615.0" y="445.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Grafana Tempo]</text>
+<text x="615.0" y="463.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Stores spans; OTLP on 4318</text>
+<rect x="500" y="640" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="615.0" y="681.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Prometheus</text>
+<text x="615.0" y="695.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Prometheus]</text>
+<text x="615.0" y="713.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Scrapes pods annotated by Istio</text>
+<rect x="900" y="390" width="250" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1025.0" y="431.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Grafana</text>
+<text x="1025.0" y="445.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Grafana]</text>
+<text x="1025.0" y="463.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Dashboards over metrics and traces</text>
+<rect x="900" y="640" width="250" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1025.0" y="681.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kiali</text>
+<text x="1025.0" y="695.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kiali]</text>
+<text x="1025.0" y="713.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Live mesh topology and canary split</text>
+<path d="M260.0,331.8 L500.0,406.6" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M260.0,404.3 L500.0,430.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M260.0,476.9 L500.0,453.6" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="392.0" y="446.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Export spans</text>
+<text x="392.0" y="446.0" font-size="11.0" fill="#111111" text-anchor="middle">Export spans</text>
+<text x="392.0" y="458.7" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[OTLP, HTTP/protobuf]</text>
+<text x="392.0" y="458.7" font-size="10.0" fill="#555555" text-anchor="middle">[OTLP, HTTP/protobuf]</text>
+<path d="M260.0,549.4 L500.0,477.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M500.0,699.3 L260.0,713.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="380.0" y="688.3" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Scrapes request metrics</text>
+<text x="380.0" y="688.3" font-size="11.0" fill="#111111" text-anchor="middle">Scrapes request metrics</text>
+<text x="380.0" y="701.0" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP, Prometheus format]</text>
+<text x="380.0" y="701.0" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP, Prometheus format]</text>
+<path d="M900.0,442.5 L730.0,442.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="815.0" y="424.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries traces</text>
+<text x="815.0" y="424.4" font-size="11.0" fill="#111111" text-anchor="middle">Queries traces</text>
+<text x="815.0" y="437.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[TraceQL]</text>
+<text x="815.0" y="437.1" font-size="10.0" fill="#555555" text-anchor="middle">[TraceQL]</text>
+<path d="M938.9,495.0 L701.1,640.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="776.2" y="579.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries metrics</text>
+<text x="776.2" y="579.9" font-size="11.0" fill="#111111" text-anchor="middle">Queries metrics</text>
+<text x="776.2" y="592.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[PromQL]</text>
+<text x="776.2" y="592.6" font-size="10.0" fill="#555555" text-anchor="middle">[PromQL]</text>
+<path d="M900.0,692.5 L730.0,692.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="815.0" y="674.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads mesh traffic</text>
+<text x="815.0" y="674.4" font-size="11.0" fill="#111111" text-anchor="middle">Reads mesh traffic</text>
+<text x="815.0" y="687.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[PromQL]</text>
+<text x="815.0" y="687.1" font-size="10.0" fill="#555555" text-anchor="middle">[PromQL]</text>
+<path d="M965.0,185.0 L965.0,390.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="895.0" y="285.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Views dashboards</text>
+<text x="895.0" y="285.4" font-size="11.0" fill="#111111" text-anchor="middle">Views dashboards</text>
+<text x="895.0" y="298.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS, 127.0.0.1:3000]</text>
+<text x="895.0" y="298.1" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS, 127.0.0.1:3000]</text>
+<path d="M1150.0,127.9 L1170.0,128.0 L1170.0,692.0 L1150.0,692.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1108.0" y="610.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Watches the mesh</text>
+<text x="1108.0" y="610.9" font-size="11.0" fill="#111111" text-anchor="middle">Watches the mesh</text>
+<text x="1108.0" y="623.7" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS, 127.0.0.1:20001]</text>
+<text x="1108.0" y="623.7" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS, 127.0.0.1:20001]</text>
+<rect x="20" y="810" width="706" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="30" y="827" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="30" y="836" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="64" y="847" font-size="11" fill="#333333">person</text>
+<rect x="30" y="856" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="64" y="867" font-size="11" fill="#333333">container</text>
+<rect x="260" y="836" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="294" y="847" font-size="11" fill="#333333">software system boundary</text>
+<rect x="260" y="856" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="294" y="867" font-size="11" fill="#333333">group boundary</text>
+<path d="M490,843 L514,843" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="524" y="847" font-size="11" fill="#333333">relationship (synchronous)</text>
+</svg>
