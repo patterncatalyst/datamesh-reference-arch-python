@@ -276,7 +276,8 @@ hits="$(gr -iE "$re5" | filter \
               -e '^_plans/reconciliation\.md:' \
               -e '^_plans/openshift-crc-appendix-plan\.md:' \
               -e '^_plans/docker-migration-plan\.md:' \
-              -e '^assets/diagrams/19-crc-image-delivery\.' || true)"
+              -e '^assets/diagrams/19-crc-image-delivery\.' \
+              -e '^scripts/diagrams/c4_crc_appendix\.py:' || true)"
 [[ -n "$hits" ]] && report 'podman/rootless/CRI-O or the retired registry name outside the CRC appendix (the minikube path is Docker Engine + containerd, DRA-019)' "$hits"
 
 # Scan 6: other-OS mentions.
