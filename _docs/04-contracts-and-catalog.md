@@ -11,7 +11,7 @@ By the end of this chapter you can:
 
 - Classify a given contract as a runtime contract or a discovery contract, and explain why the coupling differs between the two.
 - Name the four contract types each service produces and where each one lives in Apicurio.
-- Trace how OpenMetadata ingests from the registry, the database, and Kafka to assemble a catalog with lineage.
+- Trace how OpenMetadata ingests from the database and Kafka, and how a declared lineage edge ties the products together.
 - Explain why a catalog is a requirement in a data mesh rather than optional tooling, and what a mesh degrades into without one.
 
 ## Why this matters
@@ -28,7 +28,7 @@ stops being an add-on and becomes a requirement.
 ## Every protocol is a contract
 
 order-service alone speaks four different shapes: a REST API described by OpenAPI, a
-gRPC surface described by Protobuf, an `orders.placed` event described by a schema,
+gRPC surface described by Protobuf, an `order-placed` event described by an Avro schema,
 and (through the gateway) a slice of GraphQL SDL. Every protocol the mesh speaks *is*
 a contract. Left informal, these contracts drift: a field gets renamed, a type
 changes, and a consumer three domains away breaks with no warning. The mesh's answer
@@ -66,7 +66,8 @@ schema-incompatible change at publish time, before it can break a single consume
 A **discovery contract** is different. The OpenAPI document and the GraphQL SDL get
 published as the source of truth for a product's shape, but nothing fails at runtime
 if they're absent. They exist for humans reading the API, for breaking-change checks
-in CI, and for the catalog to ingest. They describe; they don't serialize.
+in CI, and for the catalog to ingest once the registry is wired into it. They
+describe; they don't serialize.
 
 The same registry does both jobs, but the coupling differs. The runtime path is
 tightly coupled and online; the discovery path is loosely coupled and offline.
@@ -76,7 +77,8 @@ in both directions.
 
 ## The catalog: discovery and lineage
 
-When an order is placed, an event flows to inventory, payment, and notification. If
+When an order is placed, order-service writes it to Postgres and publishes
+`order-placed`, and notification-service consumes that event into its own table. If
 the order schema changes, what breaks downstream? A registry can't answer that on its
 own: it tells you the *shape* of each contract, but not which products exist, who owns
 them, who consumes whom, or where a given piece of data ultimately came from. That's
@@ -84,17 +86,19 @@ the catalog's job.
 
 ![The catalog: on-demand jobs read Postgres and Kafka into OpenMetadata and record the orders to notifications lineage]({{ '/assets/diagrams/17-contracts-registry-catalog.svg' | relative_url }})
 
-This final project layers **OpenMetadata** on top as the catalog. It ingests from the
-registry (the contracts), from the database (the schemas each domain owns), and from
-the event backbone (the topics), and assembles the picture a consumer actually needs:
-the products that exist, their schemas, their owners, and their **lineage**, the
-who-produces-and-who-consumes graph across domains. The catalog records the
-order-to-inventory-to-payment-to-notification path directly, so you can answer that
-question without reverse-engineering it from code.
+This final project layers **OpenMetadata** on top as the catalog. On-demand jobs
+ingest from the database (the tables each domain owns) and from the event backbone
+(the topics), and a third job declares the **lineage**, the
+who-produces-and-who-consumes graph across domains: the `orders` table feeds the
+`order-placed` topic, which feeds the `notifications` table. With that edge in the
+catalog you can answer the downstream question without reverse-engineering it from
+code.
 
-The sequencing matters and reflects a real dependency: the registry comes before the
-catalog, because a catalog with nothing to catalog is empty. The contracts have to
-exist before lineage over them can be built.
+The catalog doesn't read the registry yet. The Kafka ingestion is configured with
+bootstrap servers only, so `order-placed` appears as a topic without its registered
+`order-placed-value` schema attached. Pointing the ingestion at Apicurio's
+Confluent-compatible endpoint is the next step, and it would put each topic's contract
+next to its lineage in one view.
 
 ## Why this is a requirement, not an add-on
 
@@ -114,8 +118,8 @@ A mesh without a usable catalog degrades into the
 [proxy anti-pattern]({{ '/docs/09-anti-patterns/' | relative_url }}): a central team
 back in the middle of every cross-domain question, even if every other piece is in
 place. The registry and catalog are what let federated governance be *computational*:
-contracts enforced at publish time, lineage recorded automatically as part of
-deploying, rather than standards administered by meeting.
+contracts enforced at publish time and lineage recorded by a platform job, rather than
+standards administered by meeting.
 
 One operational note belongs to building this rather than to the concept: when the
 catalog ingests by running jobs in the cluster, those jobs have to stay *out* of the

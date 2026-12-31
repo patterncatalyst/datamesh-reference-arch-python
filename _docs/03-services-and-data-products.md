@@ -53,21 +53,23 @@ to make domain ownership real instead of aspirational.
 The domain is order-placement-through-fulfillment, modeled small so the architecture
 stays legible. There are **five domain services**, each a bounded context owning its
 data and its contract, plus **one gateway** that composes reads across them (the
-gateway is a read-layer convenience, not a domain data product, so six images in all).
+gateway is a read-layer convenience, not a domain data product, so six images in all;
+a seventh, review-service, exists only to demonstrate adding a new data product).
 The five domains:
 
 | Service | Domain | Owns | Talks via |
 |---|---|---|---|
-| order-service | Order lifecycle | the `orders` schema, the order state machine | REST in from clients, gRPC out to inventory/payment/shipping, publishes `orders.placed` |
-| inventory-service | Stock levels | the `inventory` schema | gRPC server, publishes `inventory.updated`, consumes `orders.placed` |
-| payment-service | Payments | the `payments` schema | gRPC server, publishes `payments.processed`, consumes `orders.placed` |
-| shipping-service | Shipments | the `shipments` schema | gRPC server, publishes `shipments.dispatched`, consumes `payments.processed` |
-| notification-service | Notifications | the `notifications` schema | Kafka consumer only: reacts to events, emits notifications |
+| order-service | Order lifecycle | the `orders` schema, the order state machine | REST in from clients and the gateway, gRPC out to inventory, publishes `order-placed` |
+| inventory-service | Stock levels | the `inventory` schema | gRPC server (`CheckStock`) for order-service and the gateway |
+| payment-service | Payments | the `payments` schema | a skeleton: schema and health probes, no domain API yet |
+| shipping-service | Shipments | the `shipping` schema | a skeleton: schema and health probes, no domain API yet |
+| notification-service | Notifications | the `notifications` schema | Kafka consumer only: reacts to `order-placed`, records notifications |
 
-The variation is deliberate: **not every service exposes every protocol.** Each
-exposes the protocols that fit its role, not a uniform surface. notification-service is
+The variation is deliberate: **not every service exposes every protocol.** The services
+with a domain API expose the protocols that fit their role, not a uniform surface, and
+payment and shipping have no domain API yet. notification-service is
 event-only because its job is to react, not to be called synchronously, and the
-gateway exists to compose reads so clients don't have to fan out across five services.
+gateway exists to compose reads so clients don't have to fan out across services themselves.
 The reasoning behind which protocol goes where is the subject of the
 [data planes page]({{ '/docs/05-data-planes/' | relative_url }}); here the point is
 just that the surface follows the role.
