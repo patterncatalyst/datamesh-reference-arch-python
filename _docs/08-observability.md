@@ -62,9 +62,17 @@ services.
 
 This final project leans on exactly that. The metrics half of observability adds
 *nothing* to the application code, because the mesh is already measuring the traffic it
-carries. Grafana then turns those metrics into the dashboards you'd actually watch: the
-gateway's request volume rising, KEDA spinning up replicas in response, the canary's
-traffic split landing where the weights say it should.
+carries. The provisioned Grafana dashboard has two panels: order-service's request
+rate by response code, drawn from its sidecar's metrics, and desired versus ready
+replicas per workload, which shows KEDA scaling the gateway and notification-service up
+and down. Latency and the canary's traffic split come from the same metrics, and a panel for
+either is a query away.
+
+order-service is the one workload placed in the mesh, because the canary needs
+Istio's traffic routing. The gateway opts out because the KEDA HTTP add-on's
+interceptor fronts it, and a sidecar would contend with the interceptor on the ingress
+path. notification-service opts out because it's a Kafka consumer scaled on lag, with
+no inter-product traffic of its own for a sidecar to measure.
 
 That property is the self-serve platform principle showing up again. A domain
 team gets request metrics for its product because the platform's mesh provides them, not
@@ -79,22 +87,26 @@ Distributed tracing assigns a request an identity that propagates as it crosses 
 boundaries, so the work each product does on its behalf becomes a connected tree of
 **spans**: one request, many products, one trace.
 
-This final project collects traces in Tempo and instruments the **gateway** as the trace
-source. The gateway is the entry point for the federated
-read path, so a single GraphQL query there produces the most instructive trace there is
-in this system: an HTTP server span for the query itself, a REST client span for the
-call out to order-service, and a gRPC client span for the call to inventory-service.
-All three protocols from
+This final project collects traces in Tempo. The gateway, order-service,
+inventory-service, and notification-service each run under `opentelemetry-instrument`,
+OpenTelemetry's zero-code auto-instrumentation, and export spans over OTLP straight to
+Tempo. No tracing calls appear in the application code. At image build time,
+`opentelemetry-bootstrap` installs an instrumentation package for each library it finds
+(FastAPI, httpx, gRPC, and so on), and at startup the agent wraps them.
+
+The gateway is the entry point for the federated read path, so a single GraphQL query
+there produces the most instructive trace in this system: an HTTP server span for the
+query itself, a REST client span for the call out to order-service, and, for an
+order that exists, a gRPC client span for the call to inventory-service. Because the
+httpx and gRPC instrumentations carry the trace context in request headers, each
+called service's server span should land in the same trace beneath the call that
+reached it. All three protocols from
 [the data planes page]({{ '/docs/05-data-planes/' | relative_url }})
 show up as nested spans in one trace.
 
-You can *see* the composition happen: the
-gateway fanning out to two products over two different protocols and assembling the
-result. One well-chosen instrumentation point illuminates the whole read path.
-
-Instrumenting the entry point first, and leaving deeper per-service instrumentation as a
-follow-on, is the same incremental discipline the rest of the build follows: one new
-capability at a time, each verifiable before the next.
+You can *see* the composition happen: the gateway fanning out to two products over two
+different protocols and assembling the result. The spans from separate services join
+into one tree without any service knowing about the others.
 
 ## The live mesh view
 
@@ -115,7 +127,7 @@ single most legible view available.
 
 Put the pieces together and the mesh becomes legible end to end. A single GraphQL query
 appears as a trace whose spans cross three products and three protocols. The metrics
-show the gateway's load and the autoscaler's response to it. The catalog records the
+show order-service's request rate and the autoscaler's replica response to load. The catalog records the
 lineage of which products feed which. The mesh view shows the live topology, canary
 split and all.
 
