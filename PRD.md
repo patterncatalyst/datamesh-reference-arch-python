@@ -253,8 +253,10 @@ The reference uses paired SVG + Excalidraw sources for every figure. SVG
 is what the site embeds and what versions cleanly in git; Excalidraw is
 the source-of-truth for editing. All diagrams live in `assets/diagrams/`
 with the naming convention `<section-num>-<slug>.svg` + matching
-`.excalidraw`. The `scripts/splice-diagrams.sh` workflow regenerates
-diagrams that have changed.
+`.excalidraw`. The architecture figures are generated from
+`scripts/diagrams/` (C4), the conceptual ones from the deck generators under
+`presentation/`; `scripts/splice-diagrams.sh` inserts a diagram's embed into
+its chapter and skips chapters that already have it.
 
 ---
 

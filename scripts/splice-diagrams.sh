@@ -1,36 +1,45 @@
 #!/usr/bin/env bash
 #
-# splice-diagrams.sh — adds SVG embed references to the relevant section
-# markdown files. Idempotent: safe to re-run; already-referenced diagrams
-# are skipped.
+# splice-diagrams.sh: adds SVG embed references to chapter markdown files.
+# Idempotent: a chapter that already references a diagram is skipped, so
+# re-running it on the current site changes nothing.
 #
 # Insertion logic: for each target, find the closing `---` of the front
-# matter, then find the first `## ` heading after that, then insert the
-# embed in the blank space immediately before that heading. Result: the
-# diagram appears after the section's opening prose and before its first
-# sub-section.
+# matter, then the first line matching the target's anchor regex after it,
+# and insert the embed (plus a blank line) before that line. Each anchor is
+# the line that follows the embed in the published chapter. An anchor that
+# matches nothing is an error, so a figure is never dropped in the wrong
+# place.
+#
+# Targets are exact file paths, not globs, so a chapter renumbering can
+# never send a diagram into the wrong page. A target whose chapter or
+# diagram file is missing is an error too.
 #
 # Usage:
 #     ./scripts/splice-diagrams.sh
-#     # then:
 #     git diff       # review the splices
-#     git add -A && git commit -m 'docs(diagrams): embed SVGs into §3, §6, §11, §12'
 
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# Reduce noise by printing only paths once per splice.
+fail=0
+tmp=""
+trap 'if [[ -n "$tmp" ]]; then rm -f "$tmp"; fi' EXIT
+
 splice() {
-    local file_glob="$1"
+    local file="$1"
     local diagram="$2"
     local alt_text="$3"
-    local anchor_regex="${4:-^## }"
+    local anchor_regex="$4"
 
-    # Resolve the glob to one file (most specific match)
-    local file
-    file=$(ls -1 ${file_glob} 2>/dev/null | head -1) || true
-    if [[ -z "${file:-}" || ! -f "$file" ]]; then
-        printf 'WARN: no file matches %s — skipping\n' "$file_glob" >&2
+    if [[ ! -f "$file" ]]; then
+        printf 'ERROR: chapter %s not found\n' "$file" >&2
+        fail=1
+        return 0
+    fi
+    if [[ ! -f "assets/diagrams/${diagram}" ]]; then
+        printf 'ERROR: diagram assets/diagrams/%s not found\n' "$diagram" >&2
+        fail=1
         return 0
     fi
 
@@ -39,73 +48,57 @@ splice() {
         return 0
     fi
 
-    # Find front matter close (second --- line). 0 if no front matter.
+    # Front matter close (second --- line); 0 if no front matter.
     local fm_close
     fm_close=$(awk '/^---[[:space:]]*$/ {n++; if (n==2) {print NR; exit}}' "$file")
     fm_close=${fm_close:-0}
 
-    # Find first line matching anchor_regex AFTER front matter.
+    # First line matching anchor_regex after the front matter.
     local anchor_line
     anchor_line=$(awk -v start="$fm_close" -v pat="$anchor_regex" '
         NR > start && $0 ~ pat { print NR; exit }
     ' "$file")
 
-    # Fallback: if no anchor matches, append at EOF with a trailing blank line.
-    local append_at_eof=0
     if [[ -z "${anchor_line:-}" ]]; then
-        append_at_eof=1
-        anchor_line=$(wc -l < "$file")
+        printf 'ERROR: %s: no line matches anchor %s for %s\n' "$file" "$anchor_regex" "$diagram" >&2
+        fail=1
+        return 0
     fi
 
-    local embed="![${alt_text}]({{ \"/assets/diagrams/${diagram}\" | relative_url }})"
-
-    # awk-based in-place edit (mv-tempfile pattern for portability)
-    local tmp="${file}.splice.tmp"
-    if (( append_at_eof )); then
-        awk -v embed="$embed" '
-            { print }
-            END { print ""; print embed }
-        ' "$file" > "$tmp"
-        mv "$tmp" "$file"
-        printf 'SPLICED: %s ← %s (appended at EOF, no anchor matched)\n' "$file" "$diagram"
-    else
-        # Insert embed and one blank line BEFORE anchor_line.
-        awk -v line="$anchor_line" -v embed="$embed" '
-            NR == line { print embed; print ""; }
-            { print }
-        ' "$file" > "$tmp"
-        mv "$tmp" "$file"
-        printf 'SPLICED: %s ← %s (before line %d: %s)\n' \
-            "$file" "$diagram" "$anchor_line" \
-            "$(sed -n "${anchor_line}p" "$file" | head -c 60)"
-    fi
+    local embed="![${alt_text}]({{ '/assets/diagrams/${diagram}' | relative_url }})"
+    # Write to a temp file, then copy the content back over the chapter so
+    # the chapter keeps its own mode and ownership (mv would install the
+    # temp file's 0600 mode). The EXIT trap removes the temp file if a
+    # step fails part way.
+    tmp=$(mktemp "${file}.splice.XXXXXX")
+    awk -v line="$anchor_line" -v embed="$embed" '
+        NR == line { print embed; print "" }
+        { print }
+    ' "$file" > "$tmp"
+    cat "$tmp" > "$file"
+    rm -f "$tmp"
+    printf 'SPLICED: %s <- %s (before line %d)\n' "$file" "$diagram" "$anchor_line"
 }
 
 printf '=== Splicing diagram embeds ===\n'
 
-splice "_docs/03-*.md" \
-    "03-minikube-topology.svg" \
-    "minikube on Fedora 44 topology"
-
-splice "_docs/06-*.md" \
-    "06-k8s-primitives.svg" \
-    "Kubernetes workload primitives"
-
-splice "_docs/11-*.md" \
+splice "_docs/06-progressive-delivery-mtls.md" \
     "11-istio-mesh.svg" \
-    "Istio service mesh — control plane and data plane"
+    "The service mesh: sidecars, mTLS, and traffic management" \
+    "^## Canarying a contract"
 
-# §12 has two diagrams. The HPA-vs-KEDA goes near the top (before first ## heading).
-splice "_docs/12-*.md" \
+splice "_docs/07-elastic-and-resilient.md" \
     "12-hpa-vs-keda.svg" \
-    "HPA vs KEDA scaling models"
+    "Standard CPU/memory autoscaling versus event-driven scaling" \
+    "^Scale-to-zero is what makes"
 
-# The HTTP add-on goes before the first heading that mentions HTTP.
-# If no such heading exists, falls back to EOF append (user can move).
-splice "_docs/12-*.md" \
+splice "_docs/07-elastic-and-resilient.md" \
     "12-keda-http-addon.svg" \
-    "KEDA HTTP add-on data flow" \
-    "^## .*[Hh][Tt][Tt][Pp]"
+    "Scaling on HTTP request volume with the KEDA HTTP add-on" \
+    "^The HTTP scaler goes on the"
 
+if (( fail )); then
+    printf '\nFailed: fix the target paths above.\n' >&2
+    exit 1
+fi
 printf '\nDone. Review with: git diff\n'
-printf 'If a diagram landed in the wrong place, just move the embed line — it'\''s plain Markdown.\n'
