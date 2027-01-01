@@ -27,7 +27,7 @@ const save = (name, svg) => {
    ======================================================================== */
 (() => {
   const s = new SVG(1180, 560);
-  s.title("Data pipelines — bespoke point-to-point movement",
+  s.title("Data pipelines: bespoke point-to-point movement",
           "Extract-Transform-Load: move data from A to B, one pairing at a time");
 
   // ---- left: source systems (blue) ----
@@ -69,7 +69,7 @@ const save = (name, svg) => {
 
   // ---- bottom callout: pipeline sprawl (tan) ----
   s.rect(60, 380, 1060, 120, "tan");
-  s.text(80, 410, "Pipeline sprawl — the n × m problem", { size: 13, weight: 700, fill: FAM.tan.head });
+  s.text(80, 410, "Pipeline sprawl: the n × m problem", { size: 13, weight: 700, fill: FAM.tan.head });
   s.lines(80, 435, [
     "Each source × destination pairing needs its own bespoke pipeline.",
     "4 sources × 3 destinations = 12 pipelines; add one source and you add 3 more.",
@@ -94,8 +94,8 @@ const save = (name, svg) => {
    ======================================================================== */
 (() => {
   const s = new SVG(1180, 520);
-  s.title("Data warehouse — a single source of truth, one team to rule it all",
-          "Schema-on-write, star schemas, dimensional models — everything funneled through a central gate");
+  s.title("Data warehouse: a single source of truth, one team to rule it all",
+          "Schema-on-write, star schemas, dimensional models, everything funneled through a central gate");
 
   // ---- left column: source systems (blue) ----
   const sources = ["CRM", "ERP", "Logs", "Events"];
@@ -157,7 +157,7 @@ const save = (name, svg) => {
   s.arrow(ctX + ctW / 2 + 60, ctY, whX + whW / 2 + 40, whY + whH + 4, { color: "#c19a6b", w: 1.8, dash: "5 3" });
   s.label(ctX + ctW / 2, ctY - 10, "bottleneck");
 
-  s.footer("One team owns all the data but understands none of the domains — the bottleneck a mesh exists to remove.");
+  s.footer("One team owns all the data but understands none of the domains: the bottleneck a mesh exists to remove.");
   save("01-data-warehouse-architecture", s);
 })();
 
@@ -166,8 +166,8 @@ const save = (name, svg) => {
    ======================================================================== */
 (() => {
   const s = new SVG(1180, 520);
-  s.title("Data lake — accept everything, sort it out later",
-          "Schema-on-read, zone-based, format-agnostic — flexible until it becomes a swamp");
+  s.title("Data lake: accept everything, sort it out later",
+          "Schema-on-read, zone-based, format-agnostic, flexible until it becomes a swamp");
 
   // ---- left: heterogeneous sources (blue) ----
   const sources = ["Structured", "Semi-structured", "Unstructured", "Streaming"];
@@ -225,12 +225,12 @@ const save = (name, svg) => {
   s.rect(60, 340, 1060, 100, "red");
   s.text(80, 368, "Without governance, the lake becomes a swamp", { size: 13, weight: 700, fill: FAM.red.head });
   s.lines(80, 392, [
-    "Data lands in the raw zone and never moves — nobody knows what it is or whether it's still valid.",
+    "Data lands in the raw zone and never moves; nobody knows what it is or whether it's still valid.",
     "A central team still owns the bucket; the organizational bottleneck is unchanged.",
-    "Schema-on-read means consumers discover structure at query time — if they can find the data at all.",
+    "Schema-on-read means consumers discover structure at query time, if they can find the data at all.",
   ], { size: 11, fill: "#3a3a3a", lh: 18 });
 
-  s.footer("Accept everything, sort it out later — but sorting it out still requires the same central team.");
+  s.footer("Accept everything, sort it out later, but sorting it out still requires the same central team.");
   save("01-data-lake-architecture", s);
 })();
 
@@ -239,7 +239,7 @@ const save = (name, svg) => {
    ======================================================================== */
 (() => {
   const s = new SVG(1180, 580);
-  s.title("Data mesh — decentralized, domain-owned data products",
+  s.title("Data mesh: decentralized, domain-owned data products",
           "Each domain owns its data as a product; the platform and governance make them interoperable");
 
   // ---- top band: federated governance ----
@@ -303,7 +303,7 @@ const save = (name, svg) => {
   const platY = 480, platH = 44;
   s.rect(60, platY, 1060, platH, "tan");
   s.text(590, platY + 20, "Self-serve data platform", { size: 13, anchor: "middle", weight: 700, fill: FAM.tan.head });
-  s.text(590, platY + 38, "shared infrastructure every domain consumes — streaming, storage, mesh, observability", { size: 10.5, anchor: "middle", italic: true, fill: "#666666" });
+  s.text(590, platY + 38, "shared infrastructure every domain consumes: streaming, storage, mesh, observability", { size: 10.5, anchor: "middle", italic: true, fill: "#666666" });
 
   s.footer("Each domain owns its data as a product; the platform and governance make them interoperable.");
   save("01-data-mesh-decentralized", s);
@@ -322,28 +322,28 @@ const save = (name, svg) => {
     {
       fam:     "blue",
       label:   "Data Pipelines",
-      era:     "1990s –",
+      era:     "1990s on",
       solved:  "Moving data\nfrom A to B",
       limit:   "Pipeline sprawl;\nno ownership",
     },
     {
       fam:     "orange",
       label:   "Data Warehouse",
-      era:     "2000s –",
+      era:     "2000s on",
       solved:  "Single source\nof truth",
       limit:   "Central team\nbottleneck",
     },
     {
       fam:     "green",
       label:   "Data Lake",
-      era:     "2010s –",
+      era:     "2010s on",
       solved:  "Format flexibility\nat scale",
       limit:   "Swamp risk;\nsame bottleneck",
     },
     {
       fam:     "red",
       label:   "Data Mesh",
-      era:     "2019 –",
+      era:     "2019 on",
       solved:  "Organizational\nscaling",
       limit:   "Requires\nmaturity",
     },
