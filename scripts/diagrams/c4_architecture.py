@@ -238,7 +238,7 @@ def f17_final_project_contract_flow():
     ]
     g.emit("17-final-project-contract-flow", 1200, 800,
            title="Dynamic diagram: a contract's runtime path and discovery path",
-           subtitle="steps 1 to 4 run for every order; steps 5 and 6 run when someone asks",
+           subtitle="step 1 at startup, step 4 per new schema id, steps 2 and 3 for every order; 5 and 6 on demand",
            boundaries=[
                {"x": 20, "y": 85, "w": 1160, "h": 200, "kind": "group",
                 "name": "Runtime path: online, the event fails without it"},
