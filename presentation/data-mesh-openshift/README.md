@@ -60,6 +60,29 @@ node build-deck.js                  # → Data_Mesh_on_OpenShift.pptx
 The deck build depends on the three brand assets above being present in this
 directory (they are committed alongside the sources).
 
+## C4 companion deck
+
+`Data_Mesh_on_OpenShift_C4.pptx` is the same deck with the eight architecture
+slides replaced by the C4 views from `assets/diagrams/`, so the two can be compared
+side by side. `build-deck-c4.js` runs `build-deck.js` unchanged, swaps the image,
+caption and speaker notes on those slides by title, and fails if a title is not
+found. It rasterizes the C4 SVGs into `dpng-c4/` (not committed).
+
+```bash
+node build-deck-c4.js               # → Data_Mesh_on_OpenShift_C4.pptx
+```
+
+| Slide | C4 view |
+|---|---|
+| The data mesh, at a glance | `17-final-project-data-mesh` (container) |
+| Two jobs the registry does | `17-final-project-contract-flow` (dynamic) |
+| Discovery and lineage: the catalog | `17-contracts-registry-catalog` (container) |
+| Elastic products: scale on lag | `17-keda-lag` (dynamic) |
+| Elastic reads: the KEDA HTTP add-on | `17-keda-http` (deployment) |
+| The service mesh | `11-istio-mesh` (deployment) |
+| Observability | `17-observability-stack` (container) |
+| The reference architecture, assembled | `17-reference-data-mesh-architecture` (deployment) |
+
 ## Diagrams
 
 The 11 new diagrams are adopted into the tutorial at `assets/diagrams/` as
